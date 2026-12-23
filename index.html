@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03162e">
-<title>Akıntı 6.1 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
+<title>Akıntı 7.1 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--fg:#f6fcff;--water:#86f4e4;--gold:#ffdb76;--line:#b7e6fc35;--muted:#c3ddea;--deep:#032136;--gap:clamp(20px,5.2vw,94px)}
@@ -652,6 +652,135 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 .tab6{table-layout:auto}
 .tab6 td{overflow-wrap:normal}
 
+/* Akıntı 7 */
+#box.host7{width:min(100%,675px)}
+.links7,.tools7,.check7,.jumps7{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.links7 button,.tools7 button,.check7 button,#timeCsv7{padding:9px 16px;min-height:40px;font-size:.95rem}
+.links7 button,.go7{color:var(--water)}
+.links7 button:first-child,.go7{background:#0b4d5e}
+.links7 button{flex:1;white-space:nowrap}
+.go7{min-height:39px;padding:6px 16px}
+.tools7{justify-content:space-between;margin-block:14px}
+.tools7 .group{flex-wrap:wrap;gap:6px}
+.tools7 .primary{color:#08213f;background:var(--gold)}
+.tools7 .soft[aria-pressed=true]{background:#94ffe6;color:#052937}
+#stats7{color:#a1ffec;font-weight:650;font-variant-numeric:tabular-nums}
+.check7{padding:16px 0;border-top:1px solid var(--line);justify-content:space-between}
+.check7>div{flex:1;min-width:175px}
+.check7 b{color:#a2ffeb}
+#box .check7 p{margin:4px 0}
+#demo7{width:100%;border-radius:16px}
+.predict7{border:0;margin:18px 0;min-width:0;padding:0}
+.predict7 legend{font-size:1.02rem;font-weight:620;margin-bottom:10px}
+.predict7>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.predict7 label{position:relative;cursor:pointer}
+.predict7 input{position:absolute;opacity:.001;left:50%;top:35%;width:5px;height:5px}
+.predict7 span{display:block;border-radius:14px;background:#011c35a3;border:1px solid #9bd3eb44;text-align:center;padding:13px 3px;font-weight:560}
+.predict7 input:checked+span{background:#8df5d9;color:#00253b}
+.predict7 input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.two7,.forecast7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two7{margin-block:17px}
+.two7 section,.forecast7>div,.wait7,.scene7{background:#00162d80;border:1px solid #99eeff25;padding:15px;border-radius:18px}
+#box .two7 h3{font-size:1.02rem;margin:0 0 13px;line-height:1.25}
+.bars7{font-size:.93rem;gap:8px}
+.bars7 span{min-width:80px}
+.bars7 i{height:10px}
+.bars7 strong{min-width:30px}
+.forecast7>div{display:flex;flex-direction:column;gap:5px;line-height:1.35}
+.forecast7 strong,.wait7 b{color:var(--water)}
+.forecast7 small{color:#abcee6}
+.scene7 b{color:var(--water);font-size:.91rem}
+.scene7 canvas{width:100%;display:block}
+.data7 td,.data7 th{white-space:nowrap;font-variant-numeric:tabular-nums}
+.data7 th{color:#b3eee2;text-align:right;font-size:.84rem;padding:9px 6px}
+.data7 th:first-child{text-align:left}
+.scroll6{max-width:100%;overscroll-behavior-x:contain}
+#reaction7 .scroll6{max-height:260px}
+#reaction7 table{min-width:880px}
+#ghostHead button{display:flex;pointer-events:auto;flex-direction:column;gap:1px;min-height:45px;border-radius:16px;background:#001b35df;color:var(--ink);border:1px solid currentColor;padding:8px 17px}
+#ghostHead button[aria-pressed=false]{opacity:.57;text-decoration:line-through}
+#ghostHead button span{font-variant-numeric:tabular-nums}
+#ghostTools .jumps7{justify-content:center;gap:17px}
+#ghostTools .jumps7 button{min-height:32px;width:34px;padding:0;font-size:1.4rem}
+.jumps7 strong{width:185px;font-size:.94rem;text-align:center}
+#box.studyBoard7{width:min(100%,1100px)}
+.studyBoard7 #classLayout{grid-template-columns:minmax(220px, .73fr) minmax(0,1.8fr)}
+#curtain7{display:grid;align-items:stretch}
+.wait7{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 38%,#0c5c72,#05233c 75%);text-align:center;min-height:190px}
+.wait7 b{font-size:clamp(3.2rem,11vh,7.8rem);line-height:1}
+.wait7 strong{font-size:1.35rem}
+.wait7 span{color:#cae3ef;max-width:32ch}
+#box.board5.project7,#box.board5.zoom7{width:min(100%,1400px);min-height:calc(100dvh - 55px)}
+.board5:is(.project7,.zoom7) :is(#enterResult,#enterResult+p,#classLayout input,#classLayout button,#motionPanel,.actions,.goal7,.panelNote6),
+.board5.zoom7 :is(#curtain7,#chartRoom,#roomState,.notice6),.board5.project7.visible7:not(.zoom7) #classLayout>div:first-child{display:none!important}
+.board5:is(.zoom7,.project7.visible7) #classLayout{display:block}
+.board5.zoom7 #classLayout>div:first-child{text-align:center}
+.board5.zoom7 #classQr{width:min(100%,61dvh);max-width:650px}
+.board5.zoom7 .qrPair6 canvas{width:min(100%,55dvh)!important}
+.board5.project7 .bars7,.board5.project7 #stats7,.board5.project7 .forecast7{font-size:clamp(1.1rem,2.35vh,1.6rem)}
+.board5.project7 .bars7 span{min-width:5.5em}
+.board5.project7:not(.visible7) #classLayout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.board5.project7:not(.visible7) #classLayout>div:first-child{text-align:center}
+.board5.project7:not(.visible7) #classQr{max-width:min(50dvh,100%)}
+.board5.zoom7 #classLayout .qrPair6{max-width:min(100%,124dvh);margin:auto}
+@media(max-width:940px){
+ .studyBoard7 #classLayout,.board5.project7:not(.visible7) #classLayout{grid-template-columns:minmax(0,1fr)}
+ .studyBoard7 #classLayout>div:first-child{text-align:center}
+}
+@media(max-width:620px){
+ .two7,.forecast7{grid-template-columns:minmax(0,1fr);gap:8px}
+ .predict7>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ghostHead{align-items:stretch;gap:5px}
+ #ghostHead button{min-width:0;padding:7px 8px}
+ #ghostHead button b{font-size:.91rem}
+ #ghostHead button span{font-size:.77rem}
+ .tools7 .group{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #reveal7{grid-column:1/-1}
+ .tools7 button,.links7 button{padding:8px 10px;font-size:.88rem}
+ .check7 button{min-height:40px}
+ .links7{gap:6px}
+ .scene7{padding:10px}
+}
+@media(max-height:510px){
+ #ghostHead button{padding:4px 10px;flex-direction:row;gap:6px;min-height:31px}
+ #ghostHead b,#ghostHead span{font-size:.78rem}
+ #ghostTools{width:min(94%,750px);padding:5px 11px;bottom:5px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px}
+ #ghostTools .group{grid-column:1/-1}
+ #ghostTools label{margin:0}
+ #ghostTools .jumps7{gap:5px}
+ #ghostTools .jumps7 button,#ghostTools button{min-height:28px;font-size:.82rem}
+ #ghostTools .jumps7 strong{font-size:.75rem;width:150px}
+}
+
+.paste7{flex:1;min-width:0}.paste7 #manualCode{resize:vertical;min-height:48px;font-size:1rem}.paste7 #receipt7{font-size:.94rem;color:#9deede;margin-top:6px}#copyCode7{margin:6px;font-size:.92rem}
+@media(max-width:540px){#enterResult{flex-direction:column;align-items:stretch}}
+/* Demo verileri ve araçları ayrı görünümde kalır. */
+#box.demo71{width:min(100%,1020px);min-height:0}
+#box.demo71>:not(#show71){display:none!important}
+.dtop71{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dtop71 span{color:#ffdf83;border:1px solid #ffdc7380;background:#56482d65;font-size:.91rem;letter-spacing:.07em;font-weight:750;padding:7px 13px;border-radius:30px}
+#show71 .soft,#show71 .primary{font-size:1rem;min-height:42px;padding:9px 16px}
+#show71 .bars7,#show71 .forecast7,.meta71{font-size:clamp(1rem,2.2vh,1.3rem)}
+#show71 .bars7 span{min-width:5.5em}
+#show71 .bars7 strong{min-width:3.2em}
+#show71 .bars7 i{height:13px}
+#show71 h3{margin:8px 0 10px}
+#show71 .meta71{color:#bcddea}
+#show71 .wait7{padding:28px 18px;min-height:210px;color:white}
+#show71 .wait7 strong{color:var(--water)}
+#show71 .wait7 span{max-width:36em}
+#show71 .group{justify-content:flex-start}
+#show71 p.small{margin:12px 0 0}
+#box .launch71{border-color:#ffe6a775;color:var(--gold)}
+#box .miniDemo71{margin-top:13px;width:100%;min-height:44px}
+@media(max-width:720px){
+ #show71 .two7,#show71 .forecast7{grid-template-columns:minmax(0,1fr)}
+ #show71 .soft,#show71 .primary{font-size:.93rem;padding:8px 12px}
+ #show71 .group{flex-wrap:wrap}
+ .dtop71 span{font-size:.79rem}
+ #show71 h2{font-size:1.8rem}
+ #show71 .bars7 span{min-width:5.2em}
+}
 </style>
 </head>
 <body data-state="home">
@@ -671,7 +800,7 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 <div class="actions"><button class="primary" id="camStart"><i data-i="cam"></i>Kamerayla oyna</button><button id="start" class="soft"><i data-i="play"></i>Kamerasız oyna</button></div>
 <button id="how" class="link"><i data-i="help"></i>Nasıl oynanır?</button>
 </section>
-<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· v6.1</span></div>
+<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· v7.1</span></div>
 <button id="pace" class="soft" aria-haspopup="dialog" title="Performans"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1M12 6v1M17 13h1"/><circle cx="12" cy="14" r="1.6"/></svg><span class="paceName">Performans</span><span id="paceLabel"></span></button><div class="group"><i data-i="time"></i><span id="duration">3 tur <span class="dot"></span> 60 sn oyun</span></div></footer>
 <div id="stage" hidden></div>
 <button id="tap6" class="primary" hidden>Pembe · 0</button><div id="live6" hidden><canvas id="graph6" width="610" height="132"></canvas><div id="key6"></div><div id="local6"></div></div><div id="hud" hidden>
@@ -683,7 +812,7 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 </div>
 <div id="freeTools" hidden><button class="soft" id="fast">Hızlan</button><button class="soft" id="turn">Dön</button><button class="soft" id="school">Sürü</button></div>
 <div id="ghostBar" hidden><div id="ghostHead"><div><b id="singleMark">Tek</b><span id="singleDev"></span></div><div><b id="doubleMark">Çift</b><span id="doubleDev"></span></div></div>
-<div id="ghostTools"><label><span id="ghostTimer"></span><input id="scrub" type="range" min="0" max="20" step="0.01" value="0" aria-label="Tekrar zamanı"></label><div class="group"><button class="soft" id="ghostRun">Duraklat</button><button class="soft" id="ghostRate" aria-label="Oynatma hızı">1×</button><button class="soft" id="trail" aria-pressed="true">İz</button><button class="primary" id="ghostBack">Sonuçlar</button></div></div></div>
+<div id="ghostTools"><div class="jumps7"><button class="soft" id="prev7" aria-label="Önceki halka">‹</button><strong id="focus7"></strong><button class="soft" id="next7" aria-label="Sonraki halka">›</button></div><label><span id="ghostTimer"></span><input id="scrub" type="range" min="0" max="20" step="0.01" value="0" aria-label="Tekrar zamanı"></label><div class="group"><button class="soft" id="ghostRun">Duraklat</button><button class="soft" id="ghostRate" aria-label="Oynatma hızı">1×</button><button class="soft" id="trail" aria-pressed="true">İz</button><button class="primary" id="ghostBack">Sonuçlar</button></div></div></div>
 <div id="replayBar" hidden><span>Oyun tekrarı</span><button id="againClip" class="soft" aria-label="Baştan oynat"><i data-i="retry"></i>Baştan</button><button id="backReport" class="primary">Sonuçlara dön</button></div>
 </main>
 <div id="layer" hidden><section tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title" class="panel" id="box"></section></div>
@@ -853,7 +982,7 @@ function releaseTile(){
  const k=ringTiles.keys().next().value,im=ringTiles.get(k);
  tilePixels-=im.width*im.height;ringTiles.delete(k);im.width=im.height=1
 }
-function releaseRings(){while(ringTiles.size)releaseTile()}
+function releaseRings(){clearFins7();while(ringTiles.size)releaseTile()}
 function reusablePath(d){
  let p=shapePaths.get(d);if(p)return p;
  p=new Path2D(d);
@@ -865,6 +994,32 @@ const hitRing={edge:'#63ffe7',core:'#e0fffd',spark:'#fff8c4cc'};
 const upperRing={edge:'#00e965',core:'#93ffb2',spark:'#bcffceee',fill:'#00e96536'};
 const lowerRing={edge:'#ffce00',core:'#fff583',spark:'#fff8a8ee',fill:'#ffdc002d'};
 const middleRing={edge:'#95b9dd',core:'#ebf2ff',spark:'#d6ecffcc',fill:'#91b7df23'};
+// Halkaların sabit parlaması paylaşılır. Sadece bir tampon tutulur.
+let halo7=null;
+function haloRing7(c,x,y,r){
+ const w=2*r*1.9;
+ if(!halo7){
+  halo7=document.createElement('canvas');halo7.width=halo7.height=192;
+  const a=halo7.getContext('2d');glow(a,96,96,96,'#ffd96b25');oval(a,96,96,48/1.9,96/1.9,'#ffee8a11')
+ }
+ c.drawImage(halo7,x-w*.5,y-w*.5,w,w)
+}
+// Sadece küçük oyun yunusu için yüzgeç döngüsü. Konum ve eğim her karede canlıdır.
+const fins7=new Map();
+function clearFins7(){for(const a of fins7.values())a.width=a.height=1;fins7.clear()}
+function swimmer7(c,x,y,size,t,face,angle){
+ if(size*dpr>236||1-cos(t*1.02+2)<.023)return dolphin(c,x,y,size,t,face,angle);
+ const n=light()?24:40,i=Math.round(t*2.75/T*n)%n,key=i+64*Number(water6)+128*Number(size>130);
+ let tile=fins7.get(key);
+ if(!tile){
+  if(fins7.size>=n)clearFins7();
+  tile=document.createElement('canvas');tile.width=264;tile.height=150;
+  const a=tile.getContext('2d'),k=240/size;
+  a.setTransform(k,0,0,k,132,75);dolphin(a,0,0,size,i*T/(n*2.75),1,0);fins7.set(key,tile)
+ }
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(face*size/240,size/240);c.drawImage(tile,-132,-75);c.restore()
+}
+
 function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,paint=goldRing){
  const glowScale=min(2,dpr,390/max(1,rad)),key=[rad,side,tilt,shape,paint.edge,glowScale].join('/');
  let tile=ringTiles.get(key);
@@ -889,14 +1044,14 @@ function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,paint=goldRing){
  const tw=tile.width/glowScale,th=tile.height/glowScale;
  c.drawImage(tile,x-tw*.5,y-th*.5,tw,th);
  if(rad<22.3||light())return;
- c.save();c.translate(x,y);c.rotate(tilt);
+ c.save();c.translate(x,y);c.rotate(tilt);c.beginPath();
  for(let i=0;i<45;i++){
   let ang=(i*34.123+t*.39)%T;
   if(side&&((cos(ang)>0)!==(side===1)))continue;
   let z=(1+sin(i*258+t*2))*rad*.009;if(z<=.4)continue;
-  let k=rad*(1.012+.14*sin(i*2.4+t));oval(c,k*shape*cos(ang),k*sin(ang),z,z,paint.spark)
+  let k=rad*(1.012+.14*sin(i*2.4+t));const sx=k*shape*cos(ang),sy=k*sin(ang);c.moveTo(sx+z,sy);c.arc(sx,sy,z,0,T)
  }
- c.restore()
+ c.fillStyle=paint.spark;c.fill();c.restore()
 }
 
 function welcome(c,t){
@@ -1025,7 +1180,7 @@ function choosePath(m){
  if(m===9){labStep=0;return labHeader()}
  syncChoice('preset',motor);
  if(m>=10){
-  $('levelSummary').textContent=['3 × 12 sn · Başlangıç '+names[motor],'3 × 10 sn · '+gainNames[config5()],'2 × 20 sn · Tek cihaz','3 kural bölümü · '+[9,12,15][motor]+' seçim'][m-10];
+  $('levelSummary').textContent=['3 × 12 sn · Başlangıç '+names[motor],'3 × 10 sn · '+gainNames[config5()],'2 × 20 sn · Tek cihaz','3 kural bölümü · '+[9,12,15][motor]+' seçim','3 × 20 sn · Hipotez ve üç öncelik','20 sn · Görsel dikkat'][m-10];
   $('duration').textContent=paths5[m][3]+' sn oyun';return
  }
  const msg=['',flowLength()+' halka · 40 sn','3 kural · '+[15,21,27][motor]+' görsel',[15,21,27][motor]+' görsel · Eşleşmeleri say',['Geniş','Orta genişlikte','Dar'][motor]+' tünel','Hareket desteği · '+courses[motor].height.length+' halka',[7,10,14][motor]+' karar · '+(motor===2?'3 yol':'2 yol'),'Görsel geri bildirim','Hız, yön ve sürü · 60 sn'];
@@ -1047,7 +1202,7 @@ function pickVariant(){
  choices.forEach((_,i)=>$('voption'+i).onclick=()=>{if(i!==config5())playSeed=null;variants[mode5]=i;choosePath(mode5);goHome()})
 }
 function gallery(){
- panel('custom',head('Akıntı · 14 parkur','Oyun seç')+'<div class="chartGrid">'+[9,10,11,12,13,0,1,2,3,4,5,6,7,8].map(i=>{const [title,cat,info,dur]=paths5[i];return '<button class="chartCard" id="path'+i+'" aria-pressed="'+(i===mode5)+'"><canvas id="icon5'+i+'" width="420" height="132" aria-hidden="true"></canvas><b>'+title+'</b><span>'+cat+' · '+dur+' sn</span></button>'}).join('')+'</div><p class="small foot5">Hayalet Yunus karşılaştırması, Çift görev sonunda açılır.</p>',true);
+ panel('custom',head('Akıntı · 16 parkur','Oyun seç')+'<div class="chartGrid">'+[14,9,15,13,10,11,12,0,1,2,3,4,5,6,7,8].map(i=>{const [title,cat,info,dur]=paths5[i];return '<button class="chartCard" id="path'+i+'" aria-pressed="'+(i===mode5)+'"><canvas id="icon5'+i+'" width="420" height="132" aria-hidden="true"></canvas><b>'+title+'</b><span>'+cat+' · '+dur+' sn</span></button>'}).join('')+'</div><p class="small foot5">Hayalet Yunus 2.0, Çift görev ve Görev önceliği sonuçlarında açılır.</p>',true);
  box.classList.add('library5');
  paths5.forEach((_,i)=>{$('path'+i).onclick=()=>setPath(i);thumb(ctx('icon5'+i),i)})
 }
@@ -1057,17 +1212,18 @@ function initLevels(){
  for(let i=0;i<3;i++)$('preset'+i).onclick=()=>pickDifficulty(i);
  $('custom').onclick=customLevels;$('classic').onclick=()=>choosePath(0);$('current').onclick=()=>setPath(1);
  $('presenter').onclick=presenter;$('allModes').onclick=gallery;$('variant').onclick=()=>mode5===9?labSetup():pickVariant();
- $('board').onclick=openRoom;
+ $('board').onclick=classroom7;
  $('lab6').onclick=labSetup;$('lab6').hidden=false;if(parseLab())return;
- const match=/^#ak=([0-2])([0-2])-([0-9a-z]{1,7})(?:-([012]))?(?:\.([0-8a-d])([0-4])([0-7])([0-3])([0-3]))?(?:~([a-z0-9]{16}))?$/.exec(location.hash||'');
+ const match=/^#ak=([0-2])([0-2])-([0-9a-z]{1,7})(?:-([012]))?(?:\.([0-8a-f])([0-4])([0-7])([0-3])([0-3]))?(?:~([a-z0-9]{16}))?$/.exec(location.hash||'');
  visitor=!!match;$('lab6').hidden=$('board').hidden=$('presenter').hidden=visitor;
  if(match){
   motor=+match[1];cognitive=+match[2];guestArmed=match[4]==='1';
   const m=match[5]?parseInt(match[5],16):match[4]==='2'?1:0;
   if(match[6]&&paths5[m][4]?.[+match[6]])variants[m]=+match[6];
+  if(m===15)variants[15]=+match[6];
   guestPick=+(match[7]||0);guestMoment=+(match[8]||0);guestScale=+(match[9]||0);
   choosePath(m);playSeed=parseInt(match[3],36)>>>0;
-  if(match[10]&&m===0){roomKey=match[10];modeLock=true;lockRoom()}
+  if(match[10]&&(m===0||m===14)){roomKey=match[10];modeLock=true;lockRoom()}
  }else choosePath(0)
 }
 function seedNumber(){return Math.floor(Math.random()*4294967296)>>>0}
@@ -1180,7 +1336,9 @@ function select5(id,label,values,value){
 }
 function presenter(){
  let armed=guestArmed;
- panel('presenter',head('Akıntı','Sunucu ayarları')+presenterTools()+'<h3>Beklenmeyen misafir</h3>'+'<p>Çift görev parkurunun son turunda arka plandan geçen canlıyı seç. Sayımdan sonra fark edilip edilmediğini soracağız.</p><div class="choices" id="hostSet"><button id="arm">Bir kez göster</button><button id="disarm">Kapalı</button></div><div id="guestSetup">'+select5('gPick','Misafir',animals,guestPick)+'<div class="pair5">'+select5('gTime','Geçiş zamanı',['Orta · 8 sn','Erken · 3 sn','Geç · 13 sn','Rastgele'],guestMoment)+select5('gScale','Boyut',['Orta','Küçük','Büyük','Rastgele'],guestScale)+'</div><p class="small foot5">Kontrol turunda misafir görünmez. Yine de köpek balığı sorusu sorulur. Rastgele seçim, aynı sınıf bağlantısında herkes için aynıdır.</p></div><div class="question">Bu cihazda geçişten sonra ayar kapanır. Paylaşmadan önce kaydet. Katılımcılar bu menüyü görmez.</div><div class="actions">'+primary('Ayarı kaydet','saveHost')+'</div>');
+ panel('presenter',head('Akıntı','Sunucu ayarları')+'<div class="links7"><button class="soft" id="prep7">Sunum provası</button><button class="soft" id="studyRoom7">Mini araştırma</button><button class="soft launch71" id="presentDemo71">Demo modu</button><button class="soft" id="panel7">Sınıf paneli</button></div>'+presenterTools()+select5('sceneSetup7','Değişim körlüğü · sahne',['Rastgele','Kaybolma','Renk değişimi','Canlı değişimi','Değişiklik yok'],variants[15])+'<h3>Beklenmeyen misafir</h3>'+'<p>Çift görev parkurunun son turunda arka plandan geçen canlıyı seç. Sayımdan sonra fark edilip edilmediğini soracağız.</p><div class="choices" id="hostSet"><button id="arm">Bir kez göster</button><button id="disarm">Kapalı</button></div><div id="guestSetup">'+select5('gPick','Misafir',animals,guestPick)+'<div class="pair5">'+select5('gTime','Geçiş zamanı',['Orta · 8 sn','Erken · 3 sn','Geç · 13 sn','Rastgele'],guestMoment)+select5('gScale','Boyut',['Orta','Küçük','Büyük','Rastgele'],guestScale)+'</div><p class="small foot5">Kontrol turunda misafir görünmez. Yine de köpek balığı sorusu sorulur. Rastgele seçim, aynı sınıf bağlantısında herkes için aynıdır.</p></div><div class="question">Bu cihazda geçişten sonra ayar kapanır. Paylaşmadan önce kaydet. Katılımcılar bu menüyü görmez.</div><div class="actions">'+primary('Ayarı kaydet','saveHost')+'</div>');
+ $('prep7').onclick=preflight7;$('studyRoom7').onclick=research7;$('panel7').onclick=classroom7;$('presentDemo71').onclick=openDemo71;
+ box.classList.add('host7');
  const pick=v=>{armed=v;$('arm').setAttribute('aria-pressed',String(v));$('disarm').setAttribute('aria-pressed',String(!v));$('guestSetup').hidden=!v};
  pick(armed);$('arm').onclick=()=>pick(true);$('disarm').onclick=()=>pick(false);
  $('saveHost').onclick=()=>{saveWorkshop();guestArmed=armed;guestPick=Number($('gPick').value);guestMoment=Number($('gTime').value);guestScale=Number($('gScale').value);savedAddress='';goHome();toast('Sunucu ayarları kaydedildi.')}
@@ -1402,7 +1560,7 @@ function reefScene(c,t,elapsed,pos,px,py,span,top,size,angle){
   }
  }
  c.beginPath();for(let x=0;x<=W+16;x+=light()?14:8)c.lineTo(x,hill(x));c.setLineDash([8,10]);c.strokeStyle='#edffffcc';c.lineWidth=2;c.stroke();c.setLineDash([]);
- dolphin(c,px,py,min(size,half*3),t*1.4,-1,angle);oval(c,px,py,7,7,out?'#ff804f':'#85ffe3','#fff',2)
+ swimmer7(c,px,py,min(size,half*3),t*1.4,-1,angle);oval(c,px,py,7,7,out?'#ff804f':'#85ffe3','#fff',2)
 }
 function freeScene(c,t,py,angle){
  let f=free,x=f.x*W,sz=min(W*.39,H*.38);
@@ -1434,13 +1592,14 @@ function drawLanes(c,x,top,span,rad,t,lanes){
 function pathChoice(c,t,elapsed,pos,px,py,span,top,size,angle){
  const h=rings[cueIndex],cmd=commands[cueIndex];
  if(h&&cmd){
+  if(h.shown==null&&(state==='play'||state==='count')){h.shown=elapsed;h.early=state==='count';h.hold=cmd.code===3}
   let u=clamp((elapsed-cmd.onset)/(cmd.at-cmd.onset)),x=mix(W*.9,px,u),col=mode5===13?'#c2faff':signals[cmd.code],rad=activeCourse.radius*span;
   const three=motor===2&&mode5===6;
   const lane=cmd.code===3?holdLanes(h,three):three?threeLanes:twoLanes;
   drawLanes(c,x,top,span,rad,t,lane);
   c.fillStyle=col;c.textAlign='center';c.font='bold '+clamp(H*.05,20,36)+'px system-ui';if(mode5===13){c.fillStyle=signals[cmd.ink];c.lineJoin='round';c.strokeStyle='#001c36';c.lineWidth=5;const word=cmd.word?'SARI':'YEŞİL',yy=H<490?H*.276:H*.224;c.strokeText(word,W*.52,yy);c.fillText(word,W*.52,yy)}else c.fillText(['↑','↓','↻','='][cmd.code]+'  '+dirs[cmd.code],W*.5,H*.235)
  }
- dolphin(c,px,py,size,t*1.5,-1,angle);oval(c,px,py,6,6,'#23bdff','#fff',1.4);
+ swimmer7(c,px,py,size,t*1.5,-1,angle);oval(c,px,py,6,6,'#23bdff','#fff',1.4);
  if(flash.length&&elapsed-flash[flash.length-1].at<.6){
   const f=flash[flash.length-1];c.fillStyle=f.ok?'#92ffdb':'#ffb794';c.textAlign='center';c.font='bold 21px system-ui';c.fillText(f.ok?'✓ +1':'Kaçtı',px,H*.83)
  }
@@ -1496,11 +1655,12 @@ function panel(s,body,wide=false,close=true){
  setState(s);box.className='panel'+(wide?' wide':'');
  box.innerHTML=(close?'<button id="dismiss" class="round dismiss" aria-label="Kapat">'+ic('close',19)+'</button>':'')+body+notes6(s);
  if($('dismiss'))$('dismiss').onclick=goHome;
+ if(s==='results')bindTiming7();
  layer.scrollTop=0;box.focus({preventScroll:true})
 }
 const head=(over,title)=>'<div class="eyebrow">'+over+'</div><h2 id="title">'+title+'</h2>';
 const primary=(txt,id='next',icon='')=>'<button class="primary" id="'+id+'">'+(icon?ic(icon):'')+txt+'</button>';
-function goHome(){stopInput();if(mode5===9)labStep=0;setState('home');$('start').focus({preventScroll:true})}
+function goHome(){clearFins7();testToken7++;stopInput();if(mode5===9)labStep=0;setState('home');$('start').focus({preventScroll:true})}
 function instructions(){
  if(mode5)return extraInstructions();
  panel('help',head(fullLabel()+' · '+courses[motor].height.length+' halka · '+counts[cognitive].n+' görsel','Nasıl oynanır?')+'<p>Her tur 20 saniye. Cihazı sabitle. Kameranın karşısında tek elini omzunun yanında yukarı aşağı hareket ettir. Sarı nokta hareketini izler.</p><ol><li><b>Hareket</b>Yunusu yukarı ve aşağı yönlendir. Yunusun gövdesi altın halkanın içinden geçsin.</li><li><b>Sayma</b>Baloncukta beliren pembe denizanalarını içinden say. '+challengeRule()+' Tur sonunda sayını gir.</li><li><b>Çift görev</b>Halkalardan geçerken denizanalarını say. İki göreve de aynı önemi ver.</li></ol><div class="question">Nöroanimasyon örneği olarak, elinin hareketi ekrandaki yunusun yüzüşüne anında yansır.</div><div class="actions">'+primary('Kamerayla oyna','helpCam','cam')+'<button class="soft" id="next">Kamerasız oyna</button>'+'</div>');
@@ -1509,7 +1669,9 @@ function instructions(){
 function newGame(mode='pointer'){
  delivered='';pendingResult=''; if(modeLock){guestArmed=/^#ak=..-[a-z0-9]+-1/.test(meetingHash)}
  stopInput();phase=0;control=mode;recovering=false;centerY=.5;travel=.43;showVideo=false;focusX=null;priorSettings='';lostDuringRound=false;different=false;usedMode='';hits=0;
- prepareRun();scores=[];answers=[];y=aim=.5;brief()
+ prepareRun();scores=[];answers=[];y=aim=.5;
+ if(mode5===14)return hypothesis7(g=>{guesses7=g;brief()});
+ brief()
 }
 function brief(){
  let i=phase;
@@ -1540,7 +1702,7 @@ function clearRound(){
 function begin(resume=false){
  recovering=false;if(!resume)clearRound();
  wait=resume?2:3;lastNumber=0;setState('count');
- $('roundNo').textContent=mode5===9?'KOŞUL '+leg(labId()):mode5===10||mode5===12?'TUR '+(stage6+1)+' / '+(mode5===10?3:2):mode5?'TUR 1 / 1':'TUR '+(phase+1)+' / 3';$('roundName').textContent=mode5?['','Akıntı','Kural','Hafıza','Mercan','Asistan','Yollar','Sis','Keşif','Lab','Uyarlama','Dönüşüm','Takım','Stroop'][mode5]:labels[phase];$('score').hidden=phase===1||!route.length;$('cue').style.color='';
+ $('roundNo').textContent=mode5===9?'KOŞUL '+leg(labId()):[10,12,14].includes(mode5)?'TUR '+(stage6+1)+' / '+(mode5===12?2:3):mode5?'TUR 1 / 1':'TUR '+(phase+1)+' / 3';$('roundName').textContent=mode5?['','Akıntı','Kural','Hafıza','Mercan','Asistan','Yollar','Sis','Keşif','Lab','Uyarlama','Dönüşüm','Takım','Stroop','Öncelik','Dikkat'][mode5]:labels[phase];$('score').hidden=phase===1||!route.length;$('cue').style.color='';
  $('cue').textContent=[control==='motion'?'Elini hareket ettir ve halkalardan geç':'Yunusu altın halkalardan geçir','Pembe denizanalarını içinden say','Halkalardan geç ve pembe denizanalarını say'][phase];
  if(!resume&&mode5===8){$('fast').textContent='Hızlan';$('school').setAttribute('aria-pressed','false')}clue(true);$('count').textContent=wait;hud()
 }
@@ -1556,7 +1718,7 @@ function pause(){
  panel('pause',head(mode5?name5():'Tur '+(phase+1)+' / 3', 'Oyun duraklatıldı')+'<p>'+(mode5?'Parkurun bitmesine ':labels[phase]+' turunda ')+Math.ceil(SECS-seconds)+' saniye kaldı.</p><div class="actions">'+primary(camPause?'Kamerayı yeniden aç':'Devam et','next',camPause?'cam':'play')+(camPause?'<button id="manual" class="soft">Kamerasız devam et</button>':'')+'<button class="soft" id="restart">Turu yenile</button></div><div class="actions"><button id="quit" class="link">Ana ekrana dön</button><button class="soft" id="mute"></button></div>',false,false);
  $('next').onclick=()=>camPause?changeControl(control):begin(true);
  if(camPause)$('manual').onclick=()=>changeControl('pointer');
- $('restart').onclick=()=>{recovering=false;if(phase&&!modeLock)plans[phase]=plan(Math.random);if(phase===2&&guestShown)guestArmed=true;brief()};
+ $('restart').onclick=()=>{if(mode5===14)repeat7=true;recovering=false;if(phase&&!modeLock)plans[phase]=plan(Math.random);if(phase===2&&guestShown)guestArmed=true;brief()};
  $('quit').onclick=goHome;$('mute').onclick=toggleSound;setSoundIcon()
 }
 function finish(){
@@ -1586,7 +1748,7 @@ function results(){
  let line='Çift görevde isabet sayın '+(a===b?'aynı kaldı':a>b?(a-b)+' azaldı':(b-a)+' arttı')+', sayım hatan '+(e===f?'değişmedi':e>f?(e-f)+' azaldı':(f-e)+' arttı')+'.';
  const row=(name,x,v)=>'<tr><td>'+name+'</td><td>'+x+'</td><td>'+v+'</td></tr>';
  panel('results',head(fullLabel()+' · '+configuration(),'İki görev, iki sonuç')+'<p>'+line+'</p>'+guestReport()+(lostDuringRound?'<p class="small">Takip kesilince süre durdu. Bu kesinti performansı etkilemiş olabilir.</p>':'')+sendBlock()+'<div id="report"><table><thead><tr><th>Oyun ölçütü</th><th>Tek görev</th><th>Çift görev</th></tr></thead><tbody>'+
- row('Halka isabeti',a+' / '+route.length,b+' / '+route.length)+row('Pembe denizanası <small>Yanıtın / gerçek sayı</small>',answers[1]+' / '+c,answers[2]+' / '+d)+row('Mutlak sayım hatası',e,f)+'</tbody></table><p class="small">'+metric+'</p>'+analysis5()+ringDetails()+'</div><div class="question"><b>Sınıfa soru</b><br>'+roomQuestion(a,b,e,f)+'</div><p class="small" style="margin-top:15px">Bu bir ders prototipidir. Tur sırası, pratik ve farklı sayım dizileri sonucu etkileyebilir. Hareket kalitesi ve günlük yaşama aktarım ölçülmedi.</p><div class="actions">'+primary(usesCamera(usedMode)?'Kamerayla tekrarla':'Tekrar dene','next','retry')+'<button class="soft" id="quit">'+(modeLock?'Ana ekrana dön':'Seviye değiştir')+'</button></div>',true,false);
+ row('Halka isabeti',a+' / '+route.length,b+' / '+route.length)+row('Pembe denizanası <small>Yanıtın / gerçek sayı</small>',answers[1]+' / '+c,answers[2]+' / '+d)+row('Mutlak sayım hatası',e,f)+'</tbody></table><p class="small">'+metric+'</p>'+analysis5()+reactionSection7([['Tek görev',swims[0],tracks[0]],['Çift görev',swims[2],tracks[2]]])+ringDetails()+'</div><div class="question"><b>Sınıfa soru</b><br>'+roomQuestion(a,b,e,f)+'</div><p class="small" style="margin-top:15px">Bu bir ders prototipidir. Tur sırası, pratik ve farklı sayım dizileri sonucu etkileyebilir. Hareket kalitesi ve günlük yaşama aktarım ölçülmedi.</p><div class="actions">'+primary(usesCamera(usedMode)?'Kamerayla tekrarla':'Tekrar dene','next','retry')+'<button class="soft" id="quit">'+(modeLock?'Ana ekrana dön':'Seviye değiştir')+'</button></div>',true,false);
  if($('watch'))$('watch').onclick=showReplay;attachReport();
  $('next').onclick=()=>newGame(usesCamera(usedMode)?usedMode:'pointer');$('quit').onclick=goHome
 }
@@ -1602,6 +1764,7 @@ function playfield(c,t,elapsed=seconds,position=y,angle=pitch){
  if(mode5===8)return freeScene(c,t,py,angle);
  if(mode5===6||mode5===13)return pathChoice(c,t,elapsed,position,px,py,span,top,size,angle);
  if(mode5===9)labVisual(c,elapsed);
+ else if(mode5===15)showScene7(c,elapsed);
  else if(mode5===1||mode5===7)fog(c,elapsed);
  if(phase!==1){
   if(!hiddenBoat)for(let i=0;i<13;i+=light()?2:1){let v=(t*.9+i*.21)%1;bubble(c,px-size*(.38+v*.63),py+size*(sin(i*87)*.086-v*.14),size*(.011+.024*(i%3)/2),.68*(1-v))}
@@ -1609,13 +1772,14 @@ function playfield(c,t,elapsed=seconds,position=y,angle=pitch){
    for(let h of rings){
     let x=px+(h.at-elapsed)*speed,yy=top+h.v*span;
     if(x< -rad||x>W+rad)continue;
+    if(!front&&h.shown==null&&(state==='play'||state==='count')&&x<=W+rad*.53){h.shown=elapsed;h.early=state==='count'}
     c.save();c.globalAlpha=clamp(1-(elapsed-h.at)*2.3);
     const outcome=elapsed<h.at?null:h.result;
-    if(!front&&outcome===null){glow(c,x,yy,rad*1.9,'#ffd96b25');oval(c,x,yy,rad*.5,rad,'#ffee8a11')}
+    if(!front&&outcome===null){haloRing7(c,x,yy,rad)}
     hoop(c,x,yy,rad,t,front?1:-1,.09,.53,outcome?hitRing:goldRing);c.restore()
    }
   };
-  drawRings(false);if(!hiddenBoat)dolphin(c,px,py,size,t*1.47,-1,angle+.028*sin(t*3.7));drawRings(true);
+  drawRings(false);if(!hiddenBoat)swimmer7(c,px,py,size,t*1.47,-1,angle+.028*sin(t*3.7));drawRings(true);
   for(let f of flash){let age=elapsed-f.at;if(age<0||age>.67)continue;
    let yy=top+f.v*span;
    c.save();c.globalAlpha=1-age/.67;
@@ -1674,12 +1838,14 @@ for(let evt of ['fullscreenchange','webkitfullscreenchange'])document.addEventLi
  let open=document.fullscreenElement||document.webkitFullscreenElement;$('full').innerHTML=ic(open?'exit':'full');$('full').title=open?'Tam ekrandan çık':'Tam ekran';$('full').setAttribute('aria-label',$('full').title)
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
-window.addEventListener('pagehide',()=>{suspend();stopInput()});
+window.addEventListener('pagehide',()=>{suspend();stopInput();if(link5?.local)leave5();closeLinks7(board)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&board)hostLocal7(board)});
 window.addEventListener('blur',()=>keys={});
 document.addEventListener('keydown',e=>{
  if(mode5===12&&e.key===' '&&state==='play'){e.preventDefault();if(!e.repeat)ping6();return}
- if(state==='ghost'){if(e.key==='Escape')$('ghostBack').onclick();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleGhost()}return}
+ if(state==='ghost'){if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump7(e.key==='ArrowRight'?1:-1);return}if(e.key==='Escape')$('ghostBack').onclick();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleGhost()}return}
  if(e.key==='Escape'){
+  if($('exit71')){e.preventDefault();$('exit71').onclick();return}
   if(['play','count'].includes(state))pause();
   else if(state==='pause')$('next').onclick();
   else if(state==='replay')$('backReport').onclick();
@@ -2261,52 +2427,68 @@ function keepTrack(){
  if(phase===1)return;
  swims[phase]=tape;tracks[phase]=rings.map(h=>({...h}))
 }
+let ghosts7=[],lastGhost7=-1;
 function ghost(){
- ghostTime=0;playing=true;rate=1;trail=true;setState('ghost');
- $('ghostBar').hidden=false;$('trail').setAttribute('aria-pressed','true');
- $('scrub').max=SECS;$('scrub').value=0;$('ghostRate').textContent='1×';$('ghostRun').textContent='Duraklat';
- $('ghostRun').focus({preventScroll:true})
+ const priority=mode5===14;
+ ghosts7=(priority?sorted7().map(t=>[tasks7[t.id],t.samples,t.events]):[['Tek görev',swims[0],tracks[0]],['Çift görev',swims[2],tracks[2]]]).map(([name,samples,events],k)=>{
+  const image=document.createElement('canvas');image.width=360;image.height=220;
+  const ink=image.getContext('2d'),color=colors7[k];
+  dolphin(ink,180,110,324,.25,-1,0);
+  ink.globalCompositeOperation='source-atop';ink.fillStyle=color+'b9';ink.fillRect(0,0,360,220);
+  return {name,color,samples,events,image,enabled:true}
+ });
+ lastGhost7=-1;ghostTime=0;playing=true;rate=1;trail=true;setState('ghost');
+ $('ghostHead').innerHTML=ghosts7.map((g,i)=>'<button aria-pressed="true" id="track7'+i+'" style="--ink:'+g.color+'"><b>'+g.name+'</b><span id="dev7'+i+'"></span></button>').join('');
+ ghosts7.forEach((g,i)=>$('track7'+i).onclick=()=>{
+  if(g.enabled&&ghosts7.filter(x=>x.enabled).length===1)return;
+  g.enabled=!g.enabled;$('track7'+i).setAttribute('aria-pressed',String(g.enabled));repaint()
+ });
+ $('trail').setAttribute('aria-pressed','true');$('scrub').max=SECS;$('scrub').value=0;
+ $('ghostRate').textContent='1×';$('ghostRun').textContent='Duraklat';$('ghostRun').focus({preventScroll:true})
 }
+function jump7(sign){
+ const target=sign>0?rings.find(h=>h.at>ghostTime+.008):rings.slice().reverse().find(h=>h.at<ghostTime-.008);
+ ghostTime=target?.at??(sign>0?SECS:0);playing=false;$('scrub').value=ghostTime;$('ghostRun').textContent='Oynat';repaint()
+}
+function ghostFrame(c,dt){
+ if(playing&&!document.hidden){ghostTime=min(SECS,ghostTime+dt*rate);if(ghostTime>=SECS){playing=false;$('ghostRun').textContent='Oynat'}}
+ const t=ghostTime,px=W*.33,top=H*.23,span=H*.44,r=span*activeCourse.radius,speed=(W-px)/activeCourse.lead;
+ if(playing||t>=SECS)$('scrub').value=t;labelIfChanged('ghostTimer',fmt(t)+' / '+SECS+' sn');
+ const nearest=rings.reduce((a,b)=>abs(b.at-t)<abs(a.at-t)?b:a),j=rings.indexOf(nearest);
+ for(const h of rings){
+  const x=px+(h.at-t)*speed;if(x< -r||x>W+r)continue;
+  hoop(c,x,top+h.v*span,r,t,0,.09,.53)
+ }
+ const side=min(W*.23,H*.179);
+ if(j!==lastGhost7){
+  lastGhost7=j;labelIfChanged('focus7','Halka '+(j+1)+' / '+rings.length+' · '+fmt(nearest.at,2)+' sn');
+  ghosts7.forEach((g,k)=>{
+   const h=g.events[j];labelIfChanged('dev7'+k,(h.result?'✓ ':'× ')+(abs(h.error)<.0005?'Merkez':(h.error>0?'↓ ':'↑ ')+percent(abs(h.error))))
+  })
+ }
+ for(let k=0;k<ghosts7.length;k++){
+  const g=ghosts7[k];if(!g.enabled)continue;
+  const pos=sampleAt(g.samples,t),py=top+span*pos,tilt=clamp((pos-sampleAt(g.samples,t-.08))*3,-.45,.45);
+  if(trail){
+   c.beginPath();
+   for(let i=0;i<=64;i++){const z=t-i*.045;if(z<0)break;c.lineTo(px-i/64*px,top+span*sampleAt(g.samples,z))}
+   c.strokeStyle=g.color;c.lineWidth=3;c.setLineDash(k===0?[]:k===1?[9,5]:[2,5]);c.stroke();c.setLineDash([])
+  }
+  c.save();c.translate(px,py);c.rotate(tilt);c.globalAlpha=.83;c.drawImage(g.image,-side*.56,-side/3,side*1.12,side*2/3);c.restore();
+  oval(c,px,py,8-2*k,8-2*k,g.color,'#fff',1.5)
+ }
+}
+
+
 function toggleGhost(){
  if(ghostTime>=SECS)ghostTime=0;
  playing=!playing;repaint();$('ghostRun').textContent=playing?'Duraklat':'Oynat'
 }
-function ghostFrame(c,dt){
- if(playing&&!document.hidden){ghostTime=min(SECS,ghostTime+dt*rate);if(ghostTime>=SECS){playing=false;$('ghostRun').textContent='Oynat'}}
- const t=ghostTime, px=W*.33, top=H*.21, span=H*.47, r=span*activeCourse.radius, speed=(W-px)/activeCourse.lead;
- if(playing||t>=SECS)$('scrub').value=t;labelIfChanged('ghostTimer',fmt(t)+' / '+SECS+' sn');
- let nearest=rings.reduce((a,b)=>abs(b.at-t)<abs(a.at-t)?b:a);
- const j=rings.indexOf(nearest);
- for(let h of rings){
-  const x=px+(h.at-t)*speed;
-  if(x< -r||x>W+r)continue;
-  hoop(c,x,top+h.v*span,r,t,0,.09,.53)
- }
- const side=min(W*.24,H*.197);
- if(!ghostInk)ghostInk=document.createElement('canvas');
- if(ghostInk.width!==420){ghostInk.width=420;ghostInk.height=250}
- const a=ghostInk.getContext('2d');
- for(let k of [0,2]){
-  const color=k?'#ff994d':'#51c9ff', positions=swims[k], pos=sampleAt(positions,t);
-  const tilt=clamp((pos-sampleAt(positions,t-.08))*3,-.45,.45);
-  const py=top+span*pos;
-  if(trail){
-   c.beginPath();
-   for(let i=0;i<=100;i++){let z=t-i/36;if(z<0)break;c.lineTo(px-i/100*px,top+span*sampleAt(positions,z))}
-   c.strokeStyle=color;c.lineWidth=3;c.setLineDash(k?[9,5]:[]);c.stroke();c.setLineDash([])
-  }
-  a.clearRect(0,0,420,250);dolphin(a,210,125,375,t*1.47,-1,0);
-  a.globalCompositeOperation='source-atop';a.fillStyle=color+(k?'ce':'50');a.fillRect(0,0,420,250);a.globalCompositeOperation='source-over';
-  c.save();c.translate(px,py);c.rotate(tilt);c.globalAlpha=k?.78:.95;c.drawImage(ghostInk,-side*.56,-side/3,side*1.12,side*2/3);c.restore();
-  oval(c,px,py,k?4:7,k?4:7,color,'#fff',1.5);
-  const h=tracks[k][j],label=k?'doubleMark':'singleMark';
-  labelIfChanged(label,(k?'Çift':'Tek')+' · '+tracks[k].filter(x=>x.at<=t&&x.result).length+'/'+rings.length);
-  labelIfChanged(k?'doubleDev':'singleDev','Halka '+(j+1)+'  '+(h.result?'✓':'×')+' '+(abs(h.error)<.0005?'Merkez':(h.error>0?'↓ ':'↑ ')+percent(abs(h.error))))
- }
-}
+
 function bindReplay(){
+ $('prev7').onclick=()=>jump7(-1);$('next7').onclick=()=>jump7(1);
  $('ghostRun').onclick=toggleGhost;
- $('ghostBack').onclick=()=>{results();$('ghost').focus({preventScroll:true})};
+ $('ghostBack').onclick=()=>{ghosts7=[];mode5===14?priorityResults():results();$('ghost').focus({preventScroll:true})};
  $('ghostRate').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;$('ghostRate').textContent=fmt(rate,2)+'×'};
  $('trail').onclick=()=>{trail=!trail;repaint();$('trail').setAttribute('aria-pressed',String(trail))};
  $('scrub').oninput=e=>{ghostTime=+e.target.value;playing=false;repaint();$('ghostRun').textContent='Oynat'}
@@ -2348,7 +2530,7 @@ function analysis5(){
  const rows=[['Halka merkezinden sapma','error',percent],['Yön değişimi','turns',fmt],['İlk hareket','rt',ms],['Hedefe ulaşma','mt',ms],['Yol verimliliği','eff',percent],['Hedefi aşma','over',percent],['İlk yön hatası','wrong',percent],['Hız değişimi','rough',v=>fmt(v,3)],['Sapma değişkenliği','variability',percent]];
  function ms(v){return v===null?'—':fmt(v,0)+' ms'}
  const table=rows.map(([label,key,display])=>'<tr><td>'+label+'</td><td>'+display(a[key])+'</td><td>'+display(b[key])+'</td></tr>').join('');
- return '<div class="actions replayLaunch">'+primary('Hayalet Yunus','ghost','play')+'<button class="soft" id="csv5">Verileri indir</button></div><details id="details5"><summary>Ayrıntılı hareket analizi</summary><table><thead><tr><th>Oyun ölçütü</th><th>Tek</th><th>Çift</th></tr></thead><tbody>'+table+'</tbody></table><p class="small">Sapma ve hedefi aşma, dikey oyun alanının yüzdesidir. Değişkenlik, mutlak sapmaların standart sapmasıdır. İlk hareket, hedef belirdikten sonra yüksekliğin %2,2 değişmesine kadar geçen süreyi, hedefe ulaşma ise buradan ilk halka aralığına girişe kadar geçen süreyi gösterir. Başlangıçta hedef aralığındaysan bu hesaplara girmezsin. İlk yön hatası, yanlış tarafa başlayan hareketlerin oranıdır.</p><p class="small">Verimlilik, ardışık geçiş konumları arasındaki doğrudan mesafenin kat edilen yola oranıdır. Hız değişimi, 50 ms aralıklarla ölçülen dikey hızlar arasındaki ortalama mutlak farktır (alan/sn). Düşük fark daha akıcı bir ekran hareketiyle uyumludur. Yön sayımında 0,15 alan/sn altındaki hızlar yok sayılır. Yetersiz örnekler çizgiyle gösterilir.</p><p class="small">Bunlar deneysel oyun göstergeleridir. Cihaz, kontrol biçimi ve izleme gecikmesi süreleri etkiler. Klinik değerlendirme amacıyla kullanılamaz.</p></details>'
+ return '<div class="actions replayLaunch">'+primary('Hayalet Yunus 2.0','ghost','play')+'<button class="soft" id="csv5">Verileri indir</button></div><details id="details5"><summary>Ayrıntılı hareket analizi</summary><table><thead><tr><th>Oyun ölçütü</th><th>Tek</th><th>Çift</th></tr></thead><tbody>'+table+'</tbody></table><p class="small">Sapma ve hedefi aşma, dikey oyun alanının yüzdesidir. Değişkenlik, mutlak sapmaların standart sapmasıdır. İlk hareket, hedef belirdikten sonra yüksekliğin %2,2 değişmesine kadar geçen süreyi, hedefe ulaşma ise buradan ilk halka aralığına girişe kadar geçen süreyi gösterir. Başlangıçta hedef aralığındaysan bu hesaplara girmezsin. İlk yön hatası, yanlış tarafa başlayan hareketlerin oranıdır.</p><p class="small">Verimlilik, ardışık geçiş konumları arasındaki doğrudan mesafenin kat edilen yola oranıdır. Hız değişimi, 50 ms aralıklarla ölçülen dikey hızlar arasındaki ortalama mutlak farktır (alan/sn). Düşük fark daha akıcı bir ekran hareketiyle uyumludur. Yön sayımında 0,15 alan/sn altındaki hızlar yok sayılır. Yetersiz örnekler çizgiyle gösterilir.</p><p class="small">Bunlar deneysel oyun göstergeleridir. Cihaz, kontrol biçimi ve izleme gecikmesi süreleri etkiler. Klinik değerlendirme amacıyla kullanılamaz.</p></details>'
 }
 function download5(rows,name){
  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(v=>String(v??'').replaceAll(';',',')).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -2395,7 +2577,7 @@ function summary5(given=[]){
  }else if(mode5===8){
   title='Keşif tamamlandı';html='<p>Bir dakika boyunca yunusa kendi hareketlerinle yön verdin. Bu keşifte puan yok.</p>';ask='Hangi hareketin yunusun yüzüşüne en doğal biçimde yansıdı?'
  }
- panel('results',head(trialText(),title)+html+'<div class="question">'+ask+'</div>'+((interrupted||lostDuringRound||different)?'<p class="small">Turda kesinti veya kontrol değişikliği oldu.</p>':'')+'<div class="actions">'+primary('Tekrar dene','next','retry')+'<button class="soft" id="menu5">Oyun seç</button><button class="soft" id="quit">Ana ekran</button></div>',true,false);
+ panel('results',head(trialText(),title)+html+([2,3,6,7].includes(mode5)?reactionSection7([[name5(),tape,rings]]):'')+'<div class="question">'+ask+'</div>'+((interrupted||lostDuringRound||different)?'<p class="small">Turda kesinti veya kontrol değişikliği oldu.</p>':'')+'<div class="actions">'+primary('Tekrar dene','next','retry')+'<button class="soft" id="menu5">Oyun seç</button><button class="soft" id="quit">Ana ekran</button></div>',true,false);
  $('next').onclick=()=>newGame(usedMode||'pointer');$('menu5').onclick=()=>{goHome();gallery()};$('quit').onclick=goHome
 }
 
@@ -2440,7 +2622,10 @@ function peer5(id){
 function lockRoom(){
  for(let id of ['gameModes','levelChoices','share'])$(id).hidden=true;
  $('join5').hidden=false;$('join5').onclick=inviteRoom;
- if(mode5!==9){
+ if(mode5===14){
+  $('intro').textContent='Önce tahminini seç. Üç turu bitirince istersen tahmininle sonuçlarını sınıfa gönder.';
+  $('levelSummary').textContent='Mini araştırma · '+names[motor]+' · 3 × 20 sn';
+ }else if(mode5!==9){
  $('intro').textContent='Sınıf parkurun hazır. Halkalardan geçerken pembe denizanalarını say. İstersen sonuçlarını isimsiz paylaşabilirsin.';
  $('levelSummary').textContent=fullLabel()+' · '+configuration5();
  }else labHeader();
@@ -2452,6 +2637,7 @@ function inviteRoom(){
  $('connect5').onclick=()=>{sharingTrace=!!$('allowTrace').checked;goHome();connect5()};$('alone5').onclick=()=>{sharingTrace=false;leave5();goHome()}
 }
 function leave5(){
+ ++dial7;if(link5?.local)link5.close();
  clearTimeout(pulseTimer);let old=client;client=null;online=false;link5=null;pendingResult='';old?.destroy();
  $('join5').textContent='Canlı sınıfa katıl'
 }
@@ -2463,12 +2649,88 @@ function updateJoin5(message){
   $('sendState').textContent=message
  }
 }
+// Aynı tarayıcıda prova için yerel bağlantı. Diğer cihazlarda var olan WebRTC kanalı kullanılır.
+let dial7=0;
+function localLink7(tag){
+ const ch=new BroadcastChannel('akinti-prova-'+tag);
+ const handlers={};
+ const pipe={
+  open:true,local:true,on(name,fn){handlers[name]=fn},
+  send(data){if(pipe.open)ch.postMessage(data)},
+  close(){if(!pipe.open)return;pipe.send(null);pipe.open=false;ch.close();handlers.close?.()}
+ };
+ ch.onmessage=({data})=>{if(data===null)pipe.close();else handlers.data?.(data)};
+ return pipe
+}
+function hostLocal7(d){
+ if(!window.BroadcastChannel)return;
+ try{
+  const lobby=d.lobby=new BroadcastChannel('akinti-oda-'+d.key);
+  lobby.onmessage=({data})=>{
+   if(board!==d||d.connections.size>=150||!data||typeof data.tag!=='string'||!/^[a-v0-9]{16}$/.test(data.tag)||!(/^[a-v0-9]{6}$/.test(data.id))||!(data.hello===d.hash||d.lab&&data.hello===d.hashB))return;
+   const c=localLink7(d.key+data.tag);
+   accept7(d,c);
+   c.send({ready:data.tag})
+  }
+ }catch{}
+}
 function connect5(payload=''){
+ if(!roomKey)return;
+ leave5();pendingResult=payload;updateJoin5('Bağlanıyor…');
+ if(!window.BroadcastChannel)return connectNetwork7(payload);
+ const attempt=++dial7;
+ let c,bus;
+ const network=()=>{if(attempt!==dial7)return;bus?.close();connectNetwork7(payload)};
+ try{
+  const tag=randKey(16);
+  bus=new BroadcastChannel('akinti-oda-'+roomKey);
+  c=link5=localLink7(roomKey+tag);
+  c.on('data',v=>{
+   if(attempt!==dial7||link5!==c||!v)return;
+   if(v.ready===tag)c.send({hello:meetingHash,id:participant});
+   if(v.welcome===participant){
+    clearTimeout(pulseTimer);online=true;updateJoin5('Sınıfa bağlı · Bu cihaz · '+participant.toUpperCase());
+    if(pendingResult)send5(pendingResult)
+   }
+   if(v.got&&v.got===pendingResult){delivered=v.got;pendingResult='';clearTimeout(pulseTimer);updateJoin5('Sınıf ekranına ulaştı.')}
+  });
+  c.on('close',()=>{if(link5===c&&attempt===dial7){leave5();updateJoin5('Prova odası kapandı.')}});
+  pulseTimer=setTimeout(network,380);
+  bus.postMessage({hello:meetingHash,id:participant,tag});bus.close()
+ }catch{network()}
+}
+function closeLinks7(d){
+ if(!d)return;
+ d.lobby?.close();
+ for(const c of d.connections.values())if(c.local)c.close()
+}
+function import7(){
+ const input=$('manualCode'),status=$('receipt7');
+ const tokens=input.value.trim().split(/[\s,;]+/).filter(Boolean);
+ const size=board.rows.size;
+ let accepted=0;const invalid=[];
+ for(const token of tokens){
+  if(roomCode(token))accepted++;else invalid.push(token)
+ }
+ const n=board.rows.size-size;
+ status.textContent=accepted? n+' yeni sonuç · '+(accepted-n)+' güncelleme'+(invalid.length?' · '+invalid.length+' kod tanınmadı.':''):'Oda ve sonuç kodlarını kontrol et.';
+ input.value=invalid.join('\n');
+ if(!accepted)input.focus()
+}
+function copySummary7(){
+ const b=$('copyCode7'),code=$('briefCode7');
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(code.textContent);b.textContent='Kod kopyalandı'}
+  catch{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Kod seçildi · Kopyala'}
+ }
+}
+
+function connectNetwork7(payload=''){
  if(!roomKey)return;
  leave5();pendingResult=payload;
  updateJoin5('Bağlanıyor…');
  let peer;
- function fail(){if(peer&&peer!==client)return;leave5();updateJoin5('Bağlantı yok · Yeniden dene')}
+ function fail(){if(peer&&peer!==client)return;leave5();updateJoin5('Bağlantı yok · Sonucu kodla da paylaşabilirsin')}
  try{peer=client=peer5(randKey(18))}catch(e){fail();return}
  pulseTimer=setTimeout(fail,13000);
  peer.on('open',()=>{
@@ -2493,13 +2755,14 @@ function send5(code){
 }
 const roomLabel=k=>k.slice(-3);
 function myResult(){
+ if(mode5===14)return code7();
  if(mode5===9)return labCode();
  const {a,b,e,f}=compare();
  return (roomLabel(roomKey)+participant+[a,b,e,f,guestAnswer?1+['Evet','Hayır','Emin değilim'].indexOf(guestAnswer):0,+different].map(v=>v.toString(36)).join('')).toUpperCase()
 }
 function sendBlock(){
  if(!roomKey)return '';
- return '<div class="roomReport"><h3>Sınıf · '+participant.toUpperCase()+'</h3><p class="small">Yalnızca gönderirsen '+(mode5===9?'grup, isabet, ham isabet, sapma, sayım hatası, kontrol türü ve kesinti bilgisi':'isabet, sayım hatası, ek soru yanıtı ve karşılaştırma durumu')+' rumuzunla paylaşılır. Kamera görüntün paylaşılmaz. Bağlantı PeerJS ve WebRTC kullanır, ağ adresin görülebilir.</p><button id="send5" class="primary">Sonucumu gönder</button><p class="small" id="sendState" role="status"></p><p class="small">Bağlantı yoksa sunucuya bu kodu iletebilirsin.</p><code>'+myResult()+'</code></div>'
+ return '<div class="roomReport"><h3>Sınıf · '+participant.toUpperCase()+'</h3><p class="small">Yalnızca gönderirsen '+(mode5===14?'tahminlerin, tur sıran, üç isabet sayın, sayım hataların, ilk kontrol türün ve kesinti bilgisi':mode5===9?'grup, isabet, ham isabet, sapma, sayım hatası, kontrol türü ve kesinti bilgisi':'isabet, sayım hatası, ek soru yanıtı ve karşılaştırma durumu')+' rumuzunla paylaşılır. Kamera görüntün paylaşılmaz. Bağlantı PeerJS ve WebRTC kullanır, ağ adresin görülebilir.</p><button id="send5" class="primary">Sonucumu gönder</button><p class="small" id="sendState" role="status"></p><p class="small">Bağlantı yoksa sunucuya bu kodu iletebilirsin.</p><code id="briefCode7">'+myResult()+'</code> <button class="soft" id="copyCode7">Sonuç kodunu kopyala</button></div>'
 }
 function attachReport(){
  $('ghost').onclick=ghost;$('csv5').onclick=export5;
@@ -2515,6 +2778,7 @@ function openRoom(){
 function roomCode(code,id){
  if(!board||typeof code!=='string'||code.length>32)return false;
  code=code.toLowerCase().replace(/[ -]/g,'');
+ if(board.study)return decode7(code,id);
  if(board.lab)return decodeLab(code,id);
  if(!/^[a-v0-9]{9}[a-z0-9]{6}$/.test(code)||code.slice(0,3)!==roomLabel(board.key))return false;
  const who=code.slice(3,9),[a,b,e,f,g,d]=Array.from(code.slice(9),v=>parseInt(v,36));
@@ -2522,16 +2786,21 @@ function roomCode(code,id){
  if(board.rows.size>=150&&!board.rows.has(who))return false;
  board.rows.set(who,{who,a,b,e,f,g,d,delta:!a||d?null:(b-a)/a});renderBoard();return true
 }
-function closeRoom(){clearTimeout(traceTimer);samples6=[];
+function closeRoom(){closeLinks7(board);clearTimeout(traceTimer);samples6=[];
  const old=board;board=null;old?.peer?.destroy();goHome()
 }
+function joinUrl7(hash){
+ const path=location.origin+location.pathname;
+ return path+(path.length+hash.length<=100?'?v=7.1':'')+hash
+}
 function startRoom(lab=false){
- const key=randKey(16),hash=lab?labHash('a',key):classHash()+'~'+key,url=location.origin+location.pathname+hash;
+ if(location.protocol==='file:'){toast('Sınıf odası için çevrimiçi sürümü aç. Bu dosyada tek cihazla oynayabilirsin.');return}
+ const key=randKey(16),hash=lab?labHash('a',key):classHash()+'~'+key,url=joinUrl7(hash);
  const data=board={key,hash,url,lab,hashB:lab?labHash('b',key):'',n:courses[motor].height.length,items:counts[cognitive].n,armed:guestArmed,rows:new Map(),connections:new Map(),status:'Bağlantı kuruluyor…'};
- panel('classboard',(lab?labRoomLayout(data):head('Akıntı · '+fullLabel(),'Sınıf sonuçları')+'<div id="classLayout"><div><canvas id="classQr" width="540" height="540" aria-label="Sınıf katılım kodu"></canvas><input aria-label="Katılım adresi" id="invite5" type="url" readonly><button id="copy5" class="soft">'+ic('copy',16)+'Davet bağlantısı</button><p class="small foot5" id="roomState"></p></div><div id="chartRoom" aria-live="polite"></div></div>')+graphPanel()+'<form id="enterResult" ><input type="text" id="manualCode" placeholder="Katılımcı sonuç kodu" maxlength="24" aria-label="Katılımcı sonuç kodu" autocomplete="off" required><button class="soft" type="submit">Kodu ekle</button></form><p class="small foot5">Her rumuz için son gönderim sayılır. '+(lab?'Gruplar farklı kişilerden oluşur. Ortalamalar betimseldir.':'DTE ortalamasına tek görevde isabeti olmayanlar ve kontrolü değişenler katılmaz.')+'</p><div class="actions"><button class="soft" id="csvRoom">CSV indir</button><button class="soft" id="retryRoom">Yeniden bağlan</button><button class="primary" id="endRoom">Odayı kapat</button></div>',true,false);
+ panel('classboard',(lab?labRoomLayout(data):head('Akıntı · '+fullLabel(),'Sınıf sonuçları')+'<div id="classLayout"><div><canvas id="classQr" width="540" height="540" aria-label="Sınıf katılım kodu"></canvas><input aria-label="Katılım adresi" id="invite5" type="url" readonly><button id="copy5" class="soft">'+ic('copy',16)+'Davet bağlantısı</button><p class="small foot5" id="roomState"></p></div><div id="chartRoom" aria-live="polite"></div></div>')+graphPanel()+'<form id="enterResult" ><div class="paste7"><textarea id="manualCode" rows="2" placeholder="Bir veya birden fazla sonuç kodu yapıştır" maxlength="6000" aria-label="Katılımcı sonuç kodları" autocomplete="off" spellcheck="false" required></textarea><div id="receipt7" role="status"></div></div><button class="soft" type="submit">Kodları ekle</button></form><p class="small foot5">Her rumuz için son gönderim sayılır. '+(lab?'Gruplar farklı kişilerden oluşur. Ortalamalar betimseldir.':'DTE ortalamasına tek görevde isabeti olmayanlar ve kontrolü değişenler katılmaz.')+'</p><div class="actions"><button class="soft" id="csvRoom">CSV indir</button><button class="soft" id="retryRoom">Yeniden bağlan</button><button class="primary" id="endRoom">Odayı kapat</button></div>',true,false);
  box.classList.add('board5');startMonitor();
  if(lab){
-  const urlB=location.origin+location.pathname+data.hashB;
+  const urlB=joinUrl7(data.hashB);
   $('urlB').value=urlB;
   try{paintQR('qrB',urlB)}catch{$('qrB').hidden=true}
   $('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(urlB);toast('B bağlantısı kopyalandı.')}catch{$('urlB').select()}}
@@ -2539,9 +2808,11 @@ function startRoom(lab=false){
  $('invite5').value=url;
  try{paintQR('classQr',url)}catch{$('classQr').hidden=true}
  $('copy5').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Davet bağlantısı kopyalandı.')}catch{$('invite5').select()}};
- $('enterResult').onsubmit=e=>{e.preventDefault();if(roomCode($('manualCode').value)){$('manualCode').value='';toast('Sonuç eklendi.')}else toast('Oda ve sonuç kodunu kontrol et.')};
+ $('enterResult').onsubmit=e=>{e.preventDefault();import7()};
+ $('manualCode').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('enterResult').requestSubmit()}};
  $('csvRoom').onclick=()=>lab?labCsv([...data.rows.values()]):download5([['Rumuz','Tek','Çift','Halka','Tek hata','Çift hata','DTE_yüzde','Ek yanıt'],...Array.from(data.rows.values(),v=>[v.who,v.a,v.b,data.n,v.e,v.f,fmt(v.delta===null?null:100*v.delta),['—','Evet','Hayır','Emin değilim'][v.g]])],'sinif');
  $('endRoom').onclick=()=>{if(data.rows.size&&$('endRoom').textContent==='Odayı kapat'){$('endRoom').textContent='Tabloyu sil ve kapat';return}closeRoom()};
+ hostPanel7();hostLocal7(data);
  $('retryRoom').onclick=()=>hostPeer(data);drawRoom();hostPeer(data)
 }
 function paintQR(id,url){
@@ -2549,7 +2820,7 @@ function paintQR(id,url){
  a.forEach((line,j)=>line.forEach((v,i)=>{if(v)c.fillRect(48+i*12,48+j*12,12,12)}))
 }
 function hostPeer(d){
- d.peer?.destroy();d.connections.clear();d.status='Bağlantı kuruluyor…';renderBoard();
+ d.peer?.destroy();for(const [id,c] of d.connections)if(!c.local)d.connections.delete(id);d.status='Bağlantı kuruluyor…';renderBoard();
  let p;
  const status=s=>{if(board===d&&p===d.peer){d.status=s;renderBoard()}};
  try{p=d.peer=peer5(d.key)}catch{d.status='Canlı ağ yok. Sonuç kodlarını ekle.';renderBoard();return}
@@ -2557,7 +2828,9 @@ function hostPeer(d){
  p.on('open',()=>{clearTimeout(tm);status('Canlı oda açık · Sekmeyi açık tut.')});
  p.on('error',e=>{if(!['peer-unavailable','webrtc','network'].includes(e.type)||!p.open){clearTimeout(tm);status('Canlı bağlantı yok. Kod ekleyebilirsin.')}});
  p.on('disconnected',()=>status('Yeni bağlantılar için yeniden bağlan.'));
- p.on('connection',c=>{
+ p.on('connection',c=>accept7(d,c))
+}
+function accept7(d,c){
   if(board!==d||d.connections.size>=150){c.close();return}
   let id=null;
   const t=setTimeout(()=>{if(!id)c.close()},15000);
@@ -2570,7 +2843,6 @@ function hostPeer(d){
    }else if(id&&d.connections.get(id)===c&&v.trace)receive6(d,id,v.trace);
    else if(id&&d.connections.get(id)===c&&roomCode(v.code,id))c.send({got:v.code})
   })
- })
 }
 let boardPaint=0;
 function renderBoard(){
@@ -2580,6 +2852,7 @@ function renderBoard(){
 function drawRoom(){
  boardPaint=0;
  if(!board||state!=='classboard')return;
+ if(showBoard7(board))return;
  if(board.lab)return drawLabRoom();
  const d=board,a=Array.from(d.rows.values()),valid=a.filter(v=>v.delta!==null),noticed=a.filter(v=>v.g===1).length,respond=a.filter(v=>v.g).length;
  const avg=k=>mean(a.map(v=>v[k])),single=avg('a'),dual=avg('b'),effect=mean(valid.map(v=>v.delta));
@@ -2623,6 +2896,10 @@ function labSetup(){
  '<div class="actions">'+primary('Deneyi hazırla','useLab')+(visitor?'':'<button class="soft" id="room6">'+ic('qr',17)+'A/B sınıfı aç</button>')+'</div>'+
  '<p class="small foot5">Aynı motor düzeyinde rota eşleşir. Sayım sırası değişir. Sınıfta her grup kendi QR kodunu kullanır. Paylaşım isteğe bağlıdır.</p>',true);
  box.classList.add('labWide');
+ if(!visitor){
+  const b=document.createElement('button');b.className='soft go7';b.id='study7';b.textContent='Mini araştırma · Üç öncelik';b.onclick=research7;
+  box.querySelector('.presets6').before(b)
+ }
  function show(){
   const ds=compareFields(work);
   $('difference').innerHTML=labCaption(work)+(ds.length>1?'<br>Birden fazla ayar değişiyor. Farkı tek etkene bağlayamazsın.':'');
@@ -2699,13 +2976,13 @@ function labVisual(c,t){
 function labFinish(guess){
  const j=labId(),n=rings.length,raw=rings.filter(h=>abs(h.raw)<=activeCourse.radius).length;
  const entry={side:j,who:participant||'Yerel',n,hits,raw,err:ITEMS?abs(guess-targetTotal(plans[0])):null,dev:mean(rings.map(h=>abs(h.error))),input:control,cut:+(interrupted||lostDuringRound||different),setting:settings(),actual:ITEMS?targetTotal(plans[0]):null,guess};
- labRecord.push(entry);
+ entry.events=rings;entry.samples=tape;entry.events.forEach(h=>h.rad=activeCourse.radius);labRecord.push(entry);
  if(!labSide&&!labStep){
   labStep++;panel('between',head('Akıntı Lab · 1 / 2','İlk koşul tamamlandı')+'<p>Şimdi '+leg(labId())+' koşuluna geç. Aynı kontrol biçimini kullanmaya çalış. Sonuçları iki koşul bitince göreceksin.</p><div class="actions">'+primary('İkinci koşula geç')+'</div>',false,false);
   $('next').onclick=()=>{initLabLeg();nextLeg()};return
  }
  const sorted=labRecord.slice().sort((a,b)=>a.side-b.side);
- panel('results',head('Akıntı Lab',labSide?'Grup '+labSide.toUpperCase()+' · Sonucun':'İki koşulun sonucu')+sendBlock()+labTable(sorted,false)+
+ panel('results',head('Akıntı Lab',labSide?'Grup '+labSide.toUpperCase()+' · Sonucun':'İki koşulun sonucu')+sendBlock()+labTable(sorted,false)+reactionSection7(sorted.filter(r=>!+pair[r.side][3]).map(r=>["Koşul "+leg(r.side),r.samples,r.events]))+
   '<div class="notice6">'+(labSide?labLabels(pair[j]).join(' · '):labCaption())+'</div>'+
   '<p class="small">Ham isabet aynı girdinin destek öncesi konumuna dayanır. Sapma, dikey oyun alanının yüzdesidir. '+(sorted.some(r=>r.cut||r.setting!==sorted[0].setting)?'Kontrol farklılığı veya kesinti karşılaştırmayı etkileyebilir.':'')+(labSide?'':' Sıra ve alıştırma etkisini dikkate al.')+'</p>'+
   '<div class="actions">'+primary('Tekrar dene')+'<button id="csvLab" class="soft">CSV indir</button><button id="quit" class="soft">Ana ekran</button></div>',true,false);
@@ -2745,6 +3022,8 @@ let stage6=0,blocks6=[],levelM=1,levelC=1,pinkSeen=new Set(),falseTaps=0;
 const gainNames=['1,5 kat','0,7 kat','Ters yön'];
 const motorLabel=()=>['Geniş','Orta','Dar'][levelM];
 const description6=()=>{
+ if(mode5===14)return 'Halkaların ortasından geçerken pembe denizanalarını içinden say. '+prompt7[task7()]+' Tur sonunda sayını gir.';
+ if(mode5===15)return 'Yunusu altın halkalardan geçir. Tur bittiğinde sahneyle ilgili bir soruyu yanıtla.';
  if(mode5===9)return labIntro();
  if(mode5===10)return 'Tur '+(stage6+1)+' / 3 · '+motorLabel()+' halkalardan geç. '+ITEMS+' görsel içinde pembe denizanalarını say. Mavi çizgilileri ve yıldızları atla. Tur sonunda sayını gir.';
  if(mode5===11)return 'Her 10 saniyede aynı parkur tekrarlanacak. Ortadaki bölümde '+['yunus merkezden uzaklaşırken hareketini 1,5 kat büyütecek.','yunus hareketinin %70’ini uygulayacak.','yukarı hareket edince yunus aşağıya gidecek.'][config5()]+' Hedefi ortalamaya devam et.';
@@ -2752,6 +3031,8 @@ const description6=()=>{
  return 'YEŞİL için üst, SARI için alt yoldan geç. İlk ve son 10 saniye yazılan sözcüğe, ortadaki 10 saniye yazının rengine göre karar ver. Her iki yol da açık görünür.'
 };
 function extra6(){
+ if(mode5===14)return '<div class="notice6"><b>Tur '+(stage6+1)+' / 3 · '+tasks7[task7()]+'</b> · '+courses[motor].height.length+' halka, '+counts[motor].n+' görsel. Yalnız pembeleri say.</div>';
+ if(mode5===15)return '';
  if(mode5===13)return '<div class="question">Örnek · <b style="color:#ffda61">YEŞİL</b> &nbsp; Sözcük → üst &nbsp; Renk → alt</div>';
  if(mode5===11)return '<div class="chips5"><span>0–10 sn · Normal</span><span>10–20 sn · '+gainNames[config5()]+'</span><span>20–30 sn · Normal</span></div>';
  if(mode5===10)return '<p class="small">En az %80 isabette halkalar daralır. %60’ın altında genişler ve yavaşlar. Sayım doğruysa görsel sayısı artar, en az iki hata varsa azalır. Her ayarın üç düzeyi var.</p>';
@@ -2766,6 +3047,8 @@ function sequence6(level,n,r,rng=r){
 }
 function start6(){
  stage6=labStep=0;blocks6=[];labRecord=[];levelM=levelC=motor;ITEMS=0;
+ if(mode5===14)return startPriority();
+ if(mode5===15)return makeScene7();
  if(mode5===9){if(labSalt===null)labSalt=runSeed;runSeed=labSalt;return initLabLeg()}
  if(mode5===10||mode5===12)return loadBlock();
  const random=randseed(runSeed),flip=random()<.5,n=[3,4,5][motor],gap=10/n;
@@ -2807,6 +3090,7 @@ function ping6(){
  $('tap6').textContent='Pembe · '+(falseTaps+pinkSeen.size)
 }
 function clue6(force){
+ if(mode5===14){if(force)labelIfChanged('cue',prompt7[task7()]);return}
  const k=min(2,Math.floor(seconds/10));
  if(mode5===13){
   const i=commands.findIndex(h=>h.at>=seconds&&h.onset<=seconds);
@@ -2816,12 +3100,13 @@ function clue6(force){
  }else if(force)labelIfChanged('cue',mode5===12?'':ITEMS?'Geç ve pembeleri say':'Halkaları ortala')
 }
 function finish6(){
+ if(mode5===15)return askScene7();
  if(mode5===11||mode5===13)return result6();
  if(mode5===12)return endBlock(null);
  if(!ITEMS)return labFinish(null);
  panel('answer',head(name5(),'Kaç pembe denizanası saydın?')+'<form id="reply"><div id="answer"><button type="button" class="round" aria-label="Bir azalt" id="minus">−</button><input aria-label="Saydığım denizanası" id="number" type="number" required min="0" max="'+ITEMS+'" step="1" placeholder="?" inputmode="numeric"><button type="button" class="round" aria-label="Bir artır" id="plus">+</button></div><div class="actions">'+primary('Yanıtı kaydet')+'</div></form>',false,false);
  let input=$('number');$('minus').onclick=()=>input.value=clamp(+input.value-1,0,ITEMS);$('plus').onclick=()=>input.value=clamp(+input.value+1,0,ITEMS);
- $('reply').onsubmit=e=>{e.preventDefault();const v=+input.value;if(input.value===''||!Number.isInteger(v)||v<0||v>ITEMS)return;mode5===9?labFinish(v):endBlock(v)}
+ $('reply').onsubmit=e=>{e.preventDefault();const v=+input.value;if(input.value===''||!Number.isInteger(v)||v<0||v>ITEMS)return;mode5===14?priorityEnd(v):mode5===9?labFinish(v):endBlock(v)}
 }
 function endBlock(guess){
  const n=route.length,total=targetTotal(plans[0]),error=abs(total-guess),rate=hits/n;
@@ -2851,7 +3136,7 @@ function result6(){
   desc=adapt?'Normale dönüşte ilk hedefin hatası ilk tura göre '+fmt(100*(rings[n*2].error-rings[0].error))+' yüzde puan değişti. Pozitif değer aşağı yönü gösterir. Bu tek geçiş, kalıcı bir uyumun kanıtı değildir.':'Uyumlu denemelerde yazı ve renk aynı yolu işaret eder. Çelişkili denemelerde doğru yanıt o anki kurala bağlıdır. Bu oyun standart bir Stroop testi değildir.'
  }
  const line=row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
- panel('results',head(name5(),caption)+'<div class="scroll6"><table class="tab6"><thead>'+line(columns)+'</thead><tbody>'+blocks6.map(line).join('')+'</tbody></table></div><p class="small">'+desc+'</p><div class="actions">'+primary('Tekrar oyna')+'<button id="csv6" class="soft">CSV indir</button><button id="quit" class="soft">Ana ekran</button></div>',true,false);
+ panel('results',head(name5(),caption)+'<div class="scroll6"><table class="tab6"><thead>'+line(columns)+'</thead><tbody>'+blocks6.map(line).join('')+'</tbody></table></div><p class="small">'+desc+'</p>'+([11,13].includes(mode5)?reactionSection7([[name5(),tape,rings]]):'')+'<div class="actions">'+primary('Tekrar oyna')+'<button id="csv6" class="soft">CSV indir</button><button id="quit" class="soft">Ana ekran</button></div>',true,false);
  $('next').onclick=()=>newGame(control);$('quit').onclick=goHome;$('csv6').onclick=()=>download5([columns,...blocks6],'Parkur'+mode5)
 }
 
@@ -2878,6 +3163,7 @@ function drawLabRoom(){
  $('chartRoom').innerHTML='<div class="line6"><strong>'+board.connections.size+' bağlı</strong><span>'+rows.length+' sonuç</span></div>'+labTable(rows,true)
 }
 function bindSend(){
+ copySummary7();
  $('send5').onclick=()=>send5(myResult());updateJoin5(delivered?'Sınıf ekranına ulaştı.':online?'Sınıfa bağlı':'Paylaşım isteğe bağlı.')
 }
 let academic=false,localGraph=false,sharingTrace=false,graphTick=-1,samples6=[],traceTimer=0;
@@ -2936,6 +3222,7 @@ function presenterTools(){
  return '<div class="work6"><label><input id="academic6" type="checkbox" '+(academic?'checked':'')+'> Akademik sunum modu</label><span>Sonuçlara bu cihazda tartışma soruları ekle.</span><label><input id="graphOpt6" type="checkbox" '+(localGraph?'checked':'')+'> Canlı hareket grafiği</label><span>Girdi, yunus ve hedef konumunu bu cihazda göster. Yollar, Stroop ve Serbest keşif hariç. Görsel ipucu verdiği için deney sırasında kapalı tutabilirsin.</span>'+select5('water6','Okyanus bölgesi',['Turkuaz koy','Işıklı resif','Gece akıntısı'],water6)+'</div>'
 }
 function saveWorkshop(){
+ variants[15]=+$('sceneSetup7').value;
  academic=$('academic6').checked;localGraph=$('graphOpt6').checked;
  const n=+$('water6').value;if(water6!==n){water6=n;scenery();repaint()}
 }
@@ -2983,6 +3270,7 @@ function fronds6(c,t){
  }
 }
 function thumb6(c,i){
+ if(i>=14)return cover7(c,i);
  const col=['#047e84','#13579c','#5447a0','#14718e','#315789'][i-9];
  c.fillStyle=grad(c,0,0,420,142,col,'#031b38');c.fillRect(0,0,420,132);
  for(let k=0;k<15;k++)bubble(c,(k*83+i*43)%420,8+k*8,2+k%4,.62);
@@ -3002,6 +3290,408 @@ function thumb6(c,i){
 }
 
 $('tap6').onclick=ping6;$('key6').innerHTML=legend6();
+// Akıntı 7 · Aynı parkur, üç yönerge.
+paths5.push(
+ ['Görev önceliği','Mini araştırma','Aynı rotada üç farklı yönergeyi dene. Önceliğin değişince isabetin ve sayım hatan nasıl değişiyor?',60],
+ ['Değişim körlüğü','Görsel dikkat','Yunusu altın halkalardan geçir. Tur sonunda gördüğün sahneyle ilgili bir soru var.',20]
+);
+variants.push(0,0);
+talks.push(
+ ['Dikkati paylaştırma','Hedef takibi','Öncelik değişince halka isabeti ve sayım hatası birlikte mi değişti? Tur sırası bunu etkileyebilir mi?'],
+ ['Değişimi fark etme','Hareketi sürdürme','Sahnedeki ayrıntıyı fark etmek ile halka isabeti arasında nasıl bir ilişki beklerdiniz?']
+);
+const tasks7=['Hareket','Sayma','Eşit önem'],colors7=['#70d4ff','#ffb36b','#bba2ff'];
+const prompt7=['Önce halkaları ortala. Saymayı da sürdür.','Önce pembe denizanalarını doğru say. Halkaları da izle.','Halka geçişine ve saymaya eşit önem ver.'];
+const orders7=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[1,0,2],[0,2,1]];
+let trials7=[],order7=0,guesses7=[],scene7=null,hostGuess7=null,repeat7=false;
+const task7=()=>orders7[order7][stage6];
+function startPriority(){
+ trials7=[];guesses7=[];repeat7=false;SECS=20;order7=(roomKey?parseInt(participant,32):runSeed)%6;
+ activeCount=counts[motor];ITEMS=activeCount.n;priorityPlan()
+}
+function priorityPlan(){
+ const salt=(runSeed^Math.imul(0x9e3779b1,stage6+1))>>>0;
+ const random=randseed(salt);
+ // Vary the count at each presentation, keeping the total number of events fixed.
+ const lo=activeCount.low,range=activeCount.high-lo+1;
+ const n=lo+((runSeed%range)+stage6*(range-1))%range;
+ const a=Array.from({length:ITEMS},(_,i)=>i<n?1:motor===2&&i<n+Math.round((ITEMS-n)/2)?2:0);
+ for(let i=ITEMS-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ plans=[a,[],[]]
+}
+function hypothesis7(onSubmit,host=false){
+ const question=(i,t)=>'<fieldset class="predict7"><legend>'+t+'</legend><div>'+tasks7.concat('Fark yok').map((label,k)=>'<label><input required type="radio" name="hyp'+i+'" value="'+k+'"><span>'+label+'</span></label>').join('')+'</div></fieldset>';
+ panel('custom',head('Akıntı Lab · Mini araştırma',host?'Sınıfın hipotezi':'Tahminini yap')+
+ '<p>Aynı parkurda üç kez hem halkalardan geçecek hem pembe denizanalarını sayacaksınız. Öncelik yönergesi ve görsellerin dizilişi her turda değişecek.</p>'+
+ '<form id="prediction7">'+question(0,'Hangi öncelikte daha çok halkadan geçilir?')+question(1,'Sayım hatası hangi öncelikte daha az olur?')+
+ '<p class="small">'+(host?'Sınıfın ortak tahminini seç. Katılımcılar kendi tahminlerini de yapacak. Sonuçlar sen açıklayana kadar sınıf ekranında gizli kalır. Oda bağlantısı PeerJS ve WebRTC kullanır. Ağ adresi görülebilir.':'Tahminin oyun başlamadan sabitlenir. Üç turun ardından tahmininle sonuçlarını karşılaştıracaksın.'+(roomKey?' Tahminlerin ve puanların yalnızca gönderirsen sunucuyla paylaşılır.':''))+'</p>'+
+ '<div class="actions">'+primary(host?'Araştırma odasını aç':'Tahminimi kaydet','lock7')+'</div></form>',true);
+ $('prediction7').onsubmit=e=>{e.preventDefault();const x=[0,1].map(i=>box.querySelector('input[name=hyp'+i+']:checked'));if(x.every(Boolean))onSubmit(x.map(n=>+n.value))}
+}
+function priorityEnd(guess){
+ const id=task7(),actual=targetTotal(plans[0]);
+ trials7.push({id,block:stage6+1,hits,n:rings.length,guess,actual,error:abs(guess-actual),cut:+(interrupted||lostDuringRound||different||repeat7),input:control,setting:settings(),samples:tape,events:rings});
+ if(stage6<2){
+  stage6++;repeat7=false;priorityPlan();
+  panel('between',head('Görev önceliği · '+stage6+' / 3','Önceliğin değişiyor')+'<p>Yeni yönergeyi oku. Aynı kontrolü kullan. Puanların üç turdan sonra gösterilecek.</p><div class="notice6">'+prompt7[task7()]+'</div><div class="actions">'+primary('Sıradaki tur')+'</div>',false,false);
+  $('next').onclick=nextLeg;return
+ }
+ priorityResults()
+}
+const sorted7=()=>trials7.slice().sort((a,b)=>a.id-b.id);
+const caution7=()=>trials7.some(t=>t.cut||t.setting!==trials7[0].setting);
+const taskName7=i=>i===3?'Fark yok':tasks7[i];
+function compare7(values,more,guess){
+ const best=more?Math.max(...values):Math.min(...values);
+ const winners=values.map((v,i)=>v===best?i:-1).filter(k=>k>=0);
+ const title=winners.length===3?'Fark yok':winners.map(i=>tasks7[i]).join(' ve ');
+ const result=guess===3?winners.length===3?'Örtüştü':'Fark görüldü':winners.length===1&&guess===winners[0]?'Örtüştü':winners.includes(guess)?'Eşitlik var':'Örtüşmedi';
+ return '<span>'+taskName7(guess)+' → <b>'+title+'</b></span><small>'+result+'</small>'
+}
+function predictions7(a,b,g){
+ return '<div class="forecast7"><div><strong>Daha çok halka</strong>'+compare7(a,true,g[0])+'</div><div><strong>Daha az hata</strong>'+compare7(b,false,g[1])+'</div></div>'
+}
+function bars7(a,b,n,limit){
+ const line=(nums,den)=>nums.map((v,j)=>'<div class="bar5 bars7"><span>'+tasks7[j]+'</span><i><b style="width:'+clamp(v/den)*100+'%;background:'+colors7[j]+'"></b></i><strong>'+fmt(v,2)+'</strong></div>').join('');
+ return '<div class="two7"><section><h3>İsabet · '+n+' halka</h3>'+line(a,n)+'</section><section><h3>Sayım hatası · azı iyi</h3>'+line(b,max(1,...b))+'</section></div>'
+}
+function table7(cols,rows){
+ const row=(a,k)=>'<tr>'+a.map(t=>'<'+k+'>'+t+'</'+k+'>').join('')+'</tr>';
+ return '<div class="scroll6"><table class="tab6 data7"><thead>'+row(cols,'th')+'</thead><tbody>'+rows.map(a=>row(a,'td')).join('')+'</tbody></table></div>'
+}
+function priorityResults(){
+ const ar=sorted7(),a=ar.map(t=>t.hits),b=ar.map(t=>t.error);
+ panel('results',head('Mini araştırma · 3 / 3','Öncelik neyi değiştirdi?')+sendBlock()+bars7(a,b,route.length)+
+ '<h3>Tahminin → gözlem</h3>'+predictions7(a,b,guesses7)+
+ table7(['Sıra','Öncelik','Halka','Sayım / gerçek','Hata'],trials7.map(t=>[t.block,tasks7[t.id],t.hits+' / '+t.n,t.guess+' / '+t.actual,t.error]))+
+ '<p class="small">'+(caution7()?'Kesinti, tekrar veya kontrol değişimi oldu. ':'')+'Tek denemede sıra ve alıştırma etkili olabilir. Bunlar oyun içi gözlemlerdir.</p>'+
+ '<div class="actions">'+primary('Hayalet Yunus 2.0','ghost','play')+'<button class="soft" id="csv7">CSV indir</button></div>'+
+ reactionSection7(ar.map(t=>[tasks7[t.id],t.samples,t.events]))+
+ '<div class="actions"><button class="soft" id="quit">Ana ekran</button><button class="soft" id="next">Yeniden oyna</button></div>',true,false);
+ $('ghost').onclick=ghost;$('quit').onclick=goHome;$('next').onclick=()=>newGame(control);
+ $('csv7').onclick=()=>download5([['Sıra','Öncelik','Halka isabeti','Halka sayısı','Sayım','Gerçek','Hata','Kontrol','Kesinti','İsabet tahmini','Hata tahmini'],...trials7.map(t=>[t.block,tasks7[t.id],t.hits,t.n,t.guess,t.actual,t.error,controls6[t.input],t.cut,...guesses7.map(taskName7)])],'oncelik');
+ if(roomKey)bindSend()
+}
+function research7(){
+ if(visitor)return;
+ choosePath(14);goHome();
+ panel('custom',head('Akıntı Lab · 3 × 20 sn','Mini araştırma')+'<p>Öncelik değişince halka isabeti ve sayım hatası nasıl değişir? Önce hipotez kurun. Herkes aynı rotada üç yönergeyi farklı sıralarda denesin.</p>'+
+ '<div class="notice6">01 &nbsp; Tahmin &nbsp; → &nbsp; 02 &nbsp; Deney &nbsp; → &nbsp; 03 &nbsp; Tartışma</div>'+
+ select5('researchLevel7','Zorluk',names,motor)+
+ '<div class="actions">'+primary('Sınıfla başlat','gather7','qr')+'<button id="single7" class="soft">Tek cihazda dene</button></div><button class="soft launch71 miniDemo71" id="miniDemo71">Demo modu · 12 sanal katılımcı</button>'+
+ '<p class="small">Sınıfta her katılımcı kendi cihazını kullanır. Rumuzlu özetler bu oturumda tutulur. Odayı kapatmadan önce CSV indirebilirsin.</p>',true);
+ $('gather7').onclick=()=>{pickDifficulty(+$('researchLevel7').value);hypothesis7(g=>{hostGuess7=g;startRoom(false)},true)};
+ $('single7').onclick=()=>{pickDifficulty(+$('researchLevel7').value);goHome()}
+ $('miniDemo71').onclick=openDemo71;
+}
+
+// Ölçümler yalnızca sonuç paneli açıldığında hesaplanır.
+let reactionGroups7=[];
+function reactionSection7(groups){
+ if(!groups.length)return '';reactionGroups7=groups;
+ return '<details class="panelNote6" id="reaction7"><summary>Tepki zamanları · hedef hedef incele</summary><p class="small">Uyaran, hedefin ilk çizildiği oyun anıdır. İlk hareket için yunusun başlangıç konumundan alanın en az %2,2’si kadar ayrılması gerekir. Varış, hedef aralığına ilk giriştir. Süreler oyun saatine göredir. Kamera, ekran gecikmesi ve hareket filtresi dahildir.</p><div id="timing7"></div><button class="soft" id="timeCsv7">Tepki verilerini indir</button></details>'
+}
+function times7(samples,events){
+ return events.map((h,i)=>{
+  const s=h.shown,origin=Number.isFinite(s)?sampleAt(samples,s):null,rad=h.rad??activeCourse.radius;
+  const skipped=h.early?'Önceden görünür':origin===null?'Gösterilmedi':h.hold?'Konumu koru':abs(h.v-origin)<=rad?'Hedefte':'';
+  let first=null,arrived=null,direction='—';
+  if(!skipped){
+   const start=samples.findIndex(p=>p.s>=s);
+   for(let k=start;k>=0&&k<samples.length&&samples[k].s<=h.at;k++){
+    const p=samples[k];
+    if(first===null&&abs(p.y-origin)>=.022){
+     first=p.s;direction=(p.y-origin)*(h.v-origin)>0?'Doğru':'Ters'
+    }
+    if(arrived===null&&abs(p.y-h.v)<=rad)arrived=p.s;
+    if(first!==null&&arrived!==null)break
+   }
+  }
+  return {id:i+1,s,first,arrived,dir:skipped||direction,rt:first===null?null:Math.round(1000*(first-s)),mt:first===null||arrived===null||arrived<first?null:Math.round(1000*(arrived-first)),total:arrived===null?null:Math.round(1000*(arrived-s)),hit:h.result}
+ })
+}
+function bindTiming7(){
+ const el=$('reaction7');if(!el)return;
+ const groups=reactionGroups7;
+ el.ontoggle=()=>{
+  if(!el.open||$('timing7').childElementCount)return;
+  const columns=['Hedef','Uyaran (sn)','İlk hareket (sn)','Tepki (ms)','İlk yön','Varış (sn)','Hareket (ms)','Toplam (ms)','İsabet'];
+  const rows=[['Koşul',...columns]];
+  $('timing7').innerHTML=groups.map(([name,samples,events])=>{
+   const data=times7(samples,events),valid=data.filter(h=>h.rt!==null);
+   const cells=data.map(h=>[h.id,fmt(h.s,3),fmt(h.first,3),fmt(h.rt,0),h.dir,fmt(h.arrived,3),fmt(h.mt,0),fmt(h.total,0),h.hit?'Evet':'Hayır']);
+   rows.push(...cells.map(c=>[name,...c]));
+   return '<h3>'+name+'</h3><p class="small">'+(valid.length?'Ortalama tepki '+fmt(mean(valid.map(d=>d.rt)),0)+' ms · İlk yön doğru '+valid.filter(h=>h.dir==='Doğru').length+' / '+valid.length:'Ölçülebilir ilk hareket yok.')+'</p>'+table7(columns,cells)
+  }).join('')+'<p class="small">Tepki, uyarandan ilk harekete kadar geçen süredir. Hareket süresi ilk hareketten varışa, toplam süre uyarandan varışa kadardır. Önceden görünen hedefler, koruma komutları ve başlangıçta hedefte olanlar ortalamaya girmez. Çizgi, ölçülemeyen değeri gösterir.</p>';
+  $('timeCsv7').onclick=()=>download5(rows,'tepki')
+ }
+}
+
+const changes7=['Kayboldu','Rengi değişti','Yerine başka bir canlı geldi','Değişiklik olmadı'];
+const places7=['Sol','Orta','Sağ'];
+const creatures7=['Deniz yıldızı','Denizanası','Balık'];
+const hues7=['#ffa267','#ff90d8','#66f7dd'];
+function makeScene7(){
+ const rng=randseed(runSeed^0x985de);
+ const kind=variants[15]?variants[15]-1:Math.floor(rng()*4);
+ scene7={kind,index:Math.floor(rng()*3),when:7+rng()*6,offset:Math.floor(rng()*3),sheets:[]};
+ SECS=20;ITEMS=0;
+ for(const after of [false,true]){
+  const pic=document.createElement('canvas');pic.width=810;pic.height=130;
+  const p=pic.getContext('2d');
+  for(let i=0;i<3;i++){
+   const diff=after&&scene7.index===i&&kind!==3;
+   if(diff&&kind===0)continue;
+   const orig=(i+scene7.offset)%3,type=diff&&kind===2?(orig+1)%3:orig;
+   const col=hues7[diff&&kind===1?(orig+1)%3:orig];
+   p.save();p.translate(135+i*270,64);glow(p,0,0,64,col+'63');p.lineCap='round';
+   if(type===0){
+    path(p,'M0 -50 L13 -15 L49 -14 L21 8 L30 45 L0 24 L-31 45 L-20 8 L-48 -14 L-13 -15Z',col,'#fff5de',2);
+    for(let j=0;j<5;j++){oval(p,0,-22,3,5,'#fff9');p.rotate(T/5)}
+   }else if(type===1){
+    for(let j=-2;j<=2;j++){p.save();p.translate(j*12,0);path(p,'M0 0q12 12 0 23t0 23',null,col,5);p.restore()}
+    path(p,'M-40 4C-40 -58 40 -58 40 4 Q22 14 0 5 Q-22 15 -40 4Z',col,'#fff9',2);
+    path(p,'M-28 -14 Q-23 -27 -9 -29',null,'#fff9',5)
+   }else{
+    path(p,'M-51 0Q-21 -51 24 -12 L53 -31 Q40 0 53 31 L24 12 Q-20 51 -51 0Z',col,'#fff9',2);
+    oval(p,-28,-5,6,6,'#082a4b','#fff',2);path(p,'M-7 -23Q4 1 -7 23M8 -17Q17 0 8 17',null,'#ebffffa6',5)
+   }
+   p.restore()
+  }
+  scene7.sheets.push(pic)
+ }
+}
+function showScene7(c,t){
+ const w=min(W*.86,H*.83),h=w*130/810,y=max(H*.19,H<490?62+h/2:85+h/2);
+ const d=t-scene7.when;if(abs(d)<.13)return;
+ c.save();c.globalAlpha=clamp((abs(d)-.13)*6)*.9;
+ c.drawImage(scene7.sheets[+(d>=0)],(W-w)/2,y-h/2,w,h);c.restore()
+}
+function askScene7(){
+ panel('answer',head('Görsel dikkat','Sahnede ne değişti?')+
+ '<p>Halkaların üzerindeki üç deniz canlısını düşün.</p><div class="vlist">'+changes7.map((s,i)=>'<button id="sceneAnswer'+i+'">'+s+'</button>').join('')+'</div>',false,false);
+ changes7.forEach((_,i)=>$('sceneAnswer'+i).onclick=()=>{
+  if(i===3)return resultScene7(i,null);
+  panel('answer',head('Görsel dikkat','Hangi konumda?')+'<div class="actions">'+places7.concat('Emin değilim').map((s,k)=>'<button class="soft" id="where7'+k+'">'+s+'</button>').join('')+'</div>',false,false);
+  for(let k=0;k<4;k++)$('where7'+k).onclick=()=>resultScene7(i,k)
+ })
+}
+function resultScene7(answer,pos){
+ const {kind,index,when,offset,sheets}=scene7;
+ const ok=kind===answer&&(kind===3||pos===index),label=(kind,i)=>changes7[kind]+(i===null?'':' · '+(places7[i]||'Emin değilim'));
+ const truth=kind===3?'Görüntü aynı kaldı.':places7[index]+' · '+creatures7[(index+offset)%3]+' · '+changes7[kind].toLocaleLowerCase('tr-TR');
+ panel('results',head('Görsel dikkat · '+hits+' / '+rings.length+' halka',ok?'Doğru yanıt':answer===kind?'Konum farklıydı':'Sahneyi karşılaştır')+
+ '<p>Yanıtın · '+label(answer,pos)+'</p><div class="scene7"><b>Önce</b><canvas width="810" height="130" id="before7"></canvas><b>Sonra</b><canvas width="810" height="130" id="after7"></canvas></div>'+
+ '<div class="notice6">'+fmt(when,1)+' sn · '+truth+'</div><p class="small">İkinci denemede değişimi beklemek, neyi fark ettiğini etkileyebilir.</p>'+
+ '<div class="actions">'+primary('Tekrar dene')+'<button id="quit" class="soft">Ana ekran</button></div>',false,false);
+ ['before7','after7'].forEach((id,i)=>ctx(id).drawImage(sheets[i],0,0));
+ $('quit').onclick=goHome;$('next').onclick=()=>newGame(control)
+}
+function cover7(c,i){
+ c.fillStyle=grad(c,0,0,420,132,i===14?'#09667e':'#205e97','#082047');c.fillRect(0,0,420,132);
+ for(let k=0;k<16;k++)bubble(c,(k*131+43)%420,20+k*7,2+k%6,.58);
+ if(i===14){
+  dolphin(c,108,66,145,1,-1,-.1);hoop(c,193,65,44,0,0,.1,.5);creature(c,296,65,79,0,1);
+  for(let k=0;k<3;k++){c.fillStyle=colors7[k];c.fillRect(350+k*13,85-16*k,8,16+k*16)}
+ }else{
+  creature(c,105,66,85,0,0);creature(c,310,66,85,0,1);c.textAlign='center';c.fillStyle='#bafff3';c.font='bold 58px system-ui';c.fillText('?',210,86)
+ }
+}
+
+// Her rumuz yalnızca son özetini paylaşır. Görüntü ve hareket izi kodlanmaz.
+function code7(){
+ const scores=sorted7().flatMap(t=>[t.hits,t.error]);
+ return ('p'+roomLabel(roomKey)+participant+[...guesses7,order7,...scores,+caution7(),Object.keys(controls6).indexOf(trials7[0].input)].map(n=>n.toString(36)).join('')).toUpperCase()
+}
+function decode7(code,id){
+ if(!/^p[0-9a-v]{9}[0-3]{2}[0-5][a-z0-9]{6}[01][0-4]$/.test(code)||code.slice(1,4)!==roomLabel(board.key))return false;
+ const who=code.slice(4,10);
+ if((id&&who!==id)||(!board.rows.has(who)&&board.rows.size>=150))return false;
+ const nums=Array.from(code.slice(10),x=>parseInt(x,36));
+ if(nums[2]!==parseInt(who,32)%6)return false;
+ const h=[nums[3],nums[5],nums[7]],e=[nums[4],nums[6],nums[8]];
+ if(max(...h)>board.n||max(...e)>board.items)return false;
+ board.rows.set(who,{who,h,e,g:nums.slice(0,2),ord:nums[2],cut:nums[9],input:nums[10]});renderBoard();return true
+}
+// Akıntı 7.1 · Sunum için iki sabit örnek. Canlı odaya satır eklenmez.
+function sampleClass71(n,example){
+ return Array.from({length:12},(_,i)=>{
+  const skill=[.03,-.12,.12,-.05,.07,-.08,.01,-.06,.09,-.11,.05,.13][i];
+  const shift=(i+Math.floor(i/3))%3;
+  const base=Math.round(n*(.7+skill)),extra=i%4===0?1:0;
+  const h=tasks7.map((_,j)=>clamp(base+(example?(i+j)%3-1:[1,-1,0][j]*Math.round(n*.145)+(shift+j)%3-1),0,n));
+  const e=tasks7.map((_,j)=>extra+(example?(i+2*j)%3:[2,0,1][j]+(i+j)%2));
+  return {who:'D'+String(i+1).padStart(2,'0'),ord:i%6,h,e}
+ })
+}
+function openDemo71(){
+ if(visitor||$('show71'))return;
+ const room=state==='classboard',from=document.activeElement,scroll=layer.scrollTop;
+ const level=$('researchLevel7')?Number($('researchLevel7').value):motor,n=courses[level].height.length;
+ const hypothesis=room?board.prediction.slice():[0,1];
+ const view=document.createElement('section');view.id='show71';
+ view.innerHTML='<div class="dtop71"><span>DEMO · TEMSİLİ VERİ</span><button id="exit71" class="soft">'+(room?'Canlı odaya dön':'Demoyu kapat')+'</button></div>'+
+ '<h2 id="title71">Öncelik neyi değiştirdi?</h2>'+
+ '<div class="meta71" id="meta71"></div>'+
+ '<div class="tools7"><div class="group"><button id="flip71" class="primary" aria-controls="viz71">Sonuçları gizle</button><button id="alt71" class="soft">Örneği değiştir</button><button class="soft" id="export71">Demo CSV indir</button></div></div>'+
+ '<div id="viz71" aria-live="polite"></div><p class="small">Bu veriler ders için üretildi. Canlı sınıfın puanlarına ve CSV dosyasına eklenmez.</p>';
+ box.append(view);box.classList.add('demo71');box.setAttribute('aria-labelledby','title71');
+ let example=0,revealed=true,rows;
+ function render(){
+  $('meta71').textContent='Örnek '+(example+1)+' / 2  ·  12 sanal katılımcı  ·  3 tur  ·  '+names[level];
+  const title=room?'Odanın hipotezi':'Örnek hipotez';
+  $('flip71').setAttribute('aria-expanded',String(revealed));
+  $('flip71').textContent=revealed?'Sonuçları gizle':'Sonuçları aç';
+  $('export71').disabled=!revealed;
+  const avg=key=>tasks7.map((_,j)=>mean(rows.map(r=>r[key][j])));
+  $('viz71').innerHTML=revealed?bars7(avg('h'),avg('e'),n)+
+   '<h3>'+title+' ve örnek sonuçlar</h3>'+predictions7(avg('h'),avg('e'),hypothesis)+
+   '<div class="notice6">'+(example?'Ortalamalar aynı. Katılımcıların her biri üç turda aynı puanı mı aldı?':'Halka isabeti yükselirken sayım hatası nasıl değişti? Hangi yönergede denge kuruldu?')+'</div>':
+   '<div class="wait7"><strong>'+title+'</strong><span>Daha çok halka · '+taskName7(hypothesis[0])+'</span><span>Daha az sayım hatası · '+taskName7(hypothesis[1])+'</span><span>Üç yönerge altı farklı sırada denendi. Her sırada iki sanal katılımcı var.</span></div>';
+ }
+ $('flip71').onclick=()=>{revealed=!revealed;render()};
+ $('alt71').onclick=()=>{example=1-example;rows=sampleClass71(n,example);render()};
+ $('export71').onclick=()=>{
+  if(!revealed)return;
+  const lines=rows.flatMap(r=>orders7[r.ord].map((k,j)=>['DEMO',example+1,r.who,j+1,tasks7[k],r.h[k],n,r.e[k]]));
+  download5([['Veri türü','Örnek','Sanal katılımcı','Tur','Öncelik','İsabet','Halka','Sayım hatası'],...lines],'DEMO-'+(example+1))
+ };
+ $('exit71').onclick=()=>{
+  view.remove();box.classList.remove('demo71');box.setAttribute('aria-labelledby','title');
+  (from&&box.contains(from)?from:box).focus({preventScroll:true});layer.scrollTop=scroll
+ };
+ rows=sampleClass71(n,example);render();layer.scrollTop=0;box.focus({preventScroll:true})
+}
+
+function researchCsv7(d){
+ download5([['Rumuz','Sıra','Öncelik','İsabet','Halka','Sayım hatası','Halka tahmini','Sayım tahmini','İlk kontrol','Kesinti veya değişim','Sınıf halka tahmini','Sınıf sayım tahmini','Parkur'],...[...d.rows.values()].flatMap(r=>orders7[r.ord].map((i,j)=>[r.who,j+1,tasks7[i],r.h[i],d.n,r.e[i],...r.g.map(taskName7),Object.values(controls6)[r.input],r.cut,...d.prediction.map(taskName7),playSeed.toString(36)]))],'arastirma')
+}
+function researchBoard7(d){
+ const a=[...d.rows.values()];
+ if(!a.length){$('chartRoom').innerHTML='<div class="wait7">Üç turu bitirenlerin sonuçları burada karşılaştırılacak.</div>';return}
+ const avg=field=>tasks7.map((_,i)=>mean(a.map(r=>r[field][i])));
+ const h=avg('h'),e=avg('e');
+ const votes=table7(['Tahmin','Daha çok halka','Daha az hata'],tasks7.concat('Fark yok').map((n,i)=>[n,...[0,1].map(j=>a.filter(r=>r.g[j]===i).length)]));
+ $('chartRoom').innerHTML='<h3>Önceliğe göre ortalama · n = '+a.length+'</h3>'+bars7(h,e,d.n)+
+ '<h3>Sınıfın hipotezi → gözlem</h3>'+predictions7(h,e,d.prediction)+
+ '<details class="panelNote6"><summary>Katılımcı tahminleri ve tur sırası</summary>'+votes+
+ '<p class="small">İlk yönerge · '+tasks7.map((n,i)=>n+' '+a.filter(r=>orders7[r.ord][0]===i).length).join(' / ')+'. Kesinti veya ayar değişikliği olan '+a.filter(r=>r.cut).length+' sonuç da ortalamaya dahildir.</p></details>'+
+ '<div class="notice6">Bir göreve öncelik vermenin diğerine bedeli oldu mu? Sıra, kontrol biçimi veya tekrar farkı açıklayabilir mi?</div><p class="small">Yalnızca gönderilen sonuçların betimsel özeti. Hipotezle örtüşme, istatistiksel bir test değildir.</p>'
+}
+function hostPanel7(){
+ const d=board;
+ d.study=mode5===14;d.prediction=hostGuess7;d.revealed=false;d.project=false;
+ if(d.study){d.items=counts[motor].n;$('title').textContent='Mini araştırma';box.classList.add('studyBoard7')}
+ const controls=document.createElement('div');controls.className='tools7';
+ controls.innerHTML='<div id="stats7" role="status"></div><div class="group"><button class="soft" id="zoom7" aria-pressed="false">QR büyüt</button><button class="soft" id="project7" aria-pressed="false">Projeksiyon</button><button class="primary" id="reveal7" aria-pressed="false">Sonuçları aç</button></div>';
+ const layout=$('classLayout');layout.before(controls);
+ const standby=document.createElement('div');standby.id='curtain7';layout.append(standby);
+ if(d.study){
+  const note=$('enterResult').nextElementSibling;note.textContent='Her rumuzun son gönderimi sayılır. Yalnızca üç turu tamamlayanlar sonuç verebilir. CSV dosyasını odayı kapatmadan indir.';
+  layout.previousElementSibling.before(Object.assign(document.createElement('div'),{className:'notice6 goal7',textContent:'Tahmin · Daha çok halka → '+taskName7(d.prediction[0])+'   /   Daha az hata → '+taskName7(d.prediction[1])}))
+ }
+ const zoom=v=>{box.classList.toggle('zoom7',v);$('zoom7').setAttribute('aria-pressed',String(v));$('zoom7').textContent=v?'Tabloya dön':'QR büyüt';layer.scrollTop=0};
+ $('zoom7').onclick=()=>zoom(!box.classList.contains('zoom7'));
+ $('project7').onclick=()=>{
+  d.project=!d.project;box.classList.toggle('project7',d.project);
+  $('project7').setAttribute('aria-pressed',String(d.project));$('project7').textContent=d.project?'Panele dön':'Projeksiyon';layer.scrollTop=0
+ };
+ $('reveal7').onclick=()=>{zoom(false);d.revealed=!d.revealed;drawRoom()};
+ if(d.study)$('csvRoom').onclick=()=>researchCsv7(d); 
+ if(d.study){
+  const b=document.createElement('button');b.className='soft launch71';b.id='roomDemo71';b.textContent='Demo modu';
+  b.onclick=openDemo71;$('reveal7').before(b)
+ }
+}
+function showBoard7(d){
+ const total=d.rows.size;
+ labelIfChanged('stats7',d.connections.size+' bağlı  ·  '+total+' sonuç');
+ labelIfChanged('roomState',d.status);$('csvRoom').disabled=!total;
+ $('chartRoom').hidden=!d.revealed;$('curtain7').hidden=d.revealed;
+ box.classList.toggle('visible7',d.revealed);
+ $('reveal7').setAttribute('aria-pressed',String(d.revealed));
+ labelIfChanged('reveal7',d.revealed?'Sonuçları gizle':'Sonuçları aç');
+ if(!d.revealed){
+  $('chartRoom').replaceChildren();
+  $('curtain7').innerHTML='<div class="wait7"><b>'+total+'</b><strong>Sonuçlar gizli</strong><span>'+(d.study?'Tahminini seç, üç turu bitir ve sonucunu gönder.':d.lab?'Kendi grubunun kodunu okut, turu bitir ve sonucunu gönder.':'Kodu okut, parkuru tamamla ve sonucunu gönder.')+'</span></div>';return true
+ }
+ if(d.study){researchBoard7(d);return true}
+ return false
+}
+function classroom7(){
+ if(visitor)return;
+ if(mode5===14)return research7();
+ if(mode5===9)return labLobby();
+ panel('custom',head('Akıntı · Sunucu','Sınıf paneli')+
+ '<div class="vlist"><button id="mini7"><b>Mini araştırma</b><span>Hipotez kurun, üç farklı önceliği deneyin ve sınıf sonuçlarını birlikte açın.</span></button>'+
+ '<button id="labRoom7"><b>A/B karşılaştırması</b><span>İki koşul, iki grup, ayrı QR kodları.</span></button>'+
+ '<button id="basic7"><b>Çift görev</b><span>Tek ve çift görevin sonuçlarını sınıfta karşılaştırın.</span></button>'+
+ '<button id="ready7"><b>Sunum provası</b><span>Kamera, performans ve çevrimdışı oyun.</span></button></div>');
+ $('mini7').onclick=research7;$('labRoom7').onclick=labSetup;$('basic7').onclick=openRoom;$('ready7').onclick=preflight7
+}
+
+// Sadece sunucu istediğinde çalışır. Oyun döngüsüne ikinci bir sürekli döngü eklemez.
+let testToken7=0,perf7='',camera7='',offline7='';
+function preflight7(){
+ testToken7++;stopInput();
+ const local=location.protocol==='file:',can=!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia);
+ panel('custom',head('Akıntı · Sunucu','Sunum provası')+
+ '<p>Dersten önce ekranı, kontrolü ve yedek oyunu bu cihazda kontrol et.</p>'+
+ '<div class="check7"><div><b>01 &nbsp; Kamera ve takip</b><p class="small" id="checkCam7"></p></div><button class="soft" id="tryCam7">Kamerayı dene</button></div>'+
+ '<div class="check7"><div><b>02 &nbsp; Çizim hızı · '+paceLabel()+'</b><p id="speed7" class="small" role="status"></p></div><button id="bench7" class="soft">3 sn ölç</button></div>'+
+ '<canvas id="demo7" width="800" height="205" hidden aria-label="Hız denemesi"></canvas>'+
+ '<div class="check7"><div><b>03 &nbsp; Çevrimdışı yedek</b><p class="small" id="offline7"></p></div>'+(local?'':'<button id="save7" class="soft">Oyunu indir</button>')+'</div>'+
+ '<p class="small">Çevrimdışı dosyayı bilgisayarında tarayıcıyla aç. Fare, tuşlar ve dokunma için ağ gerekmez. Yerel kameraya izin tarayıcıya bağlıdır. Canlı sınıf ve el modeli internet ister.</p>'+
+ '<div class="actions"><button class="soft" id="power7">Performans ayarları</button>'+primary('Ana ekran','done7')+'</div>',true);
+ $('checkCam7').textContent=camera7||(can?'Prova izinle başlar. Görüntü kaydedilmez.':'Kamera erişimi yok. HTTPS üzerinden aç veya kamerasız oyna.');
+ $('tryCam7').disabled=!can;$('tryCam7').onclick=camCheck7;
+ $('speed7').textContent=perf7||(lastFps?'Son oyun · '+lastFps+' kare/sn':'Halka, yunus ve görsel çizimini kısa süre dene.');
+ $('offline7').textContent=local?'Yerel dosyadan oynuyorsun.':offline7||'Tüm parkurlar tek bir HTML dosyasında.';
+ $('done7').onclick=goHome;$('power7').onclick=()=>{testToken7++;performancePanel()};
+ $('bench7').onclick=speedCheck7;
+ if(!local)$('save7').onclick=saveGame7
+}
+async function saveGame7(){
+ const status=$('offline7'),button=$('save7');button.disabled=true;status.textContent='Oyun dosyası hazırlanıyor…';
+ try{
+  const u=new URL(location.href);u.hash='';
+  const res=await fetch(u.href,{cache:'no-store',redirect:'error'});
+  if(!res.ok)throw Error();
+  const data=await res.text();
+  if(!data.includes('<title>Akıntı 7.1')||!data.includes('function startPriority('))throw Error();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download='Akinti-7.1.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  offline7='İndirme başlatıldı. Dosyayı şimdi açıp dene.';status.textContent=offline7
+ }catch{status.textContent='İndirme başlatılamadı. Bağlantıyı kontrol et ve tekrar dene.'}
+ finally{button.disabled=false}
+}
+function speedCheck7(){
+ const token=++testToken7,can=$('demo7'),c=can.getContext('2d'),btn=$('bench7');
+ btn.disabled=true;can.hidden=false;let start=0,n=0;
+ function sample(ms){
+  if(testToken7!==token||!can.isConnected)return;
+  if(document.hidden){btn.disabled=false;can.hidden=true;$('speed7').textContent='Prova durdu. Bu sekmede yeniden dene.';return}
+  if(!start)start=ms;const t=(ms-start)/1000;
+  c.clearRect(0,0,800,205);c.fillStyle='#062844';c.fillRect(0,0,800,205);
+  for(let i=0;i<2;i++)hoop(c,800-((i*380+t*230)%760),113+40*sin(i+2*t),43,t,0,.09,.53);
+  dolphin(c,126,105+55*sin(2*t),182,t,-1,.15*cos(2*t));creature(c,402,54,72,t,1);
+  if(t<3){n++;requestAnimationFrame(sample);return}
+  const fps=Math.round(n/t);perf7='Prova · '+fps+' kare/sn. '+(fps<43?'Akıcı ayarıyla tekrar dene.':'Bu örnek sahne akıcı.')+' Tam ekran ve kamera yükü farklı olabilir.';
+  btn.disabled=false;can.hidden=true;$('speed7').textContent=perf7
+ }
+ requestAnimationFrame(sample)
+}
+function camCheck7(){
+ testToken7++;stopInput();phase=0;recovering=false;control='motion';centerY=.5;travel=.43;focusX=null;
+ panel('brief',head('Sunum provası','Takibi kontrol et')+'<p class="small">Elini yukarı ve aşağı hareket ettir. Takip noktasını ve çözünürlüğü kontrol et.</p>'+inputMarkup()+'<div class="actions"><button class="soft" id="stop7">Provaya dön</button>'+primary('Takibi doğrula')+'</div>',false,false);
+ setupInput('motion');
+ const finish=confirmed=>{
+  camera7=confirmed&&usesCamera()&&stream&&acquired?'Takip algılandı · '+feedW+' × '+feedH+(actualRate?' · '+Math.round(actualRate)+' kare/sn':''):'Kamera doğrulanmadı. İzni ve ışığı kontrol et veya kamerasız oyna.';
+  preflight7()
+ };
+ $('next').onclick=()=>finish(true);$('stop7').onclick=()=>finish(false);
+ box.querySelectorAll('.mode').forEach(b=>{if(b.dataset.mode!=='motion')b.hidden=true})
+}
+
 let savedAddress='';
 initFree();bindReplay();
 initLevels();
@@ -3009,7 +3699,7 @@ function share(){
  panel('share',head('Akıntı','Sınıfla paylaş')+'<p id="sharing"></p><p id="shareLevels" class="small">'+trialText()+'</p><canvas id="qr" width="540" height="540" aria-label="Oyunun katılım QR kodu" hidden></canvas><input id="url" type="url" aria-label="Yayın adresi" placeholder="https://ornek.netlify.app" autocomplete="off" spellcheck="false"><div class="actions">'+primary('Bağlantıyı kopyala','copy','copy')+'</div><p class="small" style="margin-top:15px">Bağlantıyı açanlar seçtiğin oyun ve zorlukta aynı parkurla başlar. Sonuçlar her oyuncunun kendi ekranında kalır.</p>');
  let input=$('url'),p=$('sharing');
  const live=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
- input.value=live?location.origin+location.pathname:savedAddress;
+ input.value=live?joinUrl7(''):savedAddress;
  const refresh=()=>{
   $('qr').hidden=true;$('copy').disabled=true;
   if(!input.value){p.textContent='Yayınladıktan sonra bu ekranı yayın adresinde aç. QR kod otomatik oluşur. Adresi aşağıya da yapıştırabilirsin.';return}
@@ -3123,6 +3813,7 @@ window.addEventListener('resize',requestResize);
 window.addEventListener('pageshow',repaint);
 document.addEventListener('visibilitychange',()=>{prev=null;sampleStart=frameN=0;if(!document.hidden)repaint()});
 resize();
+if(!visitor&&new URLSearchParams(location.search).get('demo')==='1'){research7();openDemo71()}
 
 function enablePeerLib(){
 /*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
