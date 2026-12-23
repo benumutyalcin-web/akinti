@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03162e">
-<title>Akıntı 6.0 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
+<title>Akıntı 6.1 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--fg:#f6fcff;--water:#86f4e4;--gold:#ffdb76;--line:#b7e6fc35;--muted:#c3ddea;--deep:#032136;--gap:clamp(20px,5.2vw,94px)}
@@ -671,7 +671,7 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 <div class="actions"><button class="primary" id="camStart"><i data-i="cam"></i>Kamerayla oyna</button><button id="start" class="soft"><i data-i="play"></i>Kamerasız oyna</button></div>
 <button id="how" class="link"><i data-i="help"></i>Nasıl oynanır?</button>
 </section>
-<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· v6.0</span></div>
+<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· v6.1</span></div>
 <button id="pace" class="soft" aria-haspopup="dialog" title="Performans"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1M12 6v1M17 13h1"/><circle cx="12" cy="14" r="1.6"/></svg><span class="paceName">Performans</span><span id="paceLabel"></span></button><div class="group"><i data-i="time"></i><span id="duration">3 tur <span class="dot"></span> 60 sn oyun</span></div></footer>
 <div id="stage" hidden></div>
 <button id="tap6" class="primary" hidden>Pembe · 0</button><div id="live6" hidden><canvas id="graph6" width="610" height="132"></canvas><div id="key6"></div><div id="local6"></div></div><div id="hud" hidden>
@@ -860,8 +860,13 @@ function reusablePath(d){
  if(shapePaths.size<180&&!d.includes('.'))shapePaths.set(d,p);
  return p
 }
-function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,good=0){
- const glowScale=min(2,dpr,390/max(1,rad)),key=[rad,side,tilt,shape,good?1:0,glowScale].join('/');
+const goldRing={edge:'#ffc44a',core:'#fffad6',spark:'#fff8c4cc'};
+const hitRing={edge:'#63ffe7',core:'#e0fffd',spark:'#fff8c4cc'};
+const upperRing={edge:'#00e965',core:'#93ffb2',spark:'#bcffceee',fill:'#00e96536'};
+const lowerRing={edge:'#ffce00',core:'#fff583',spark:'#fff8a8ee',fill:'#ffdc002d'};
+const middleRing={edge:'#95b9dd',core:'#ebf2ff',spark:'#d6ecffcc',fill:'#91b7df23'};
+function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,paint=goldRing){
+ const glowScale=min(2,dpr,390/max(1,rad)),key=[rad,side,tilt,shape,paint.edge,glowScale].join('/');
  let tile=ringTiles.get(key);
  if(!tile){
   const blur=min(24,rad*.15),w=max(3.6,rad*.05);
@@ -872,12 +877,13 @@ function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,good=0){
   tile=document.createElement('canvas');tile.width=2*halfX;tile.height=2*halfY;
   const a=tile.getContext('2d');
   a.setTransform(glowScale,0,0,glowScale,halfX,halfY);a.rotate(tilt);a.lineCap='round';
-  const start=side===0?0:side===1?-PI/2:PI/2,end=side===0?T:start+PI,col=good?'#63ffe7':'#ffc44a';
+  const start=side===0?0:side===1?-PI/2:PI/2,end=side===0?T:start+PI,col=paint.edge;
   a.beginPath();a.ellipse(0,0,rad*shape,rad,0,start,end);
+  if(paint.fill){a.fillStyle=paint.fill;a.fill()}
   function stroke(width,color,alpha){a.lineWidth=width;a.strokeStyle=color;a.globalAlpha=alpha;a.stroke()}
   stroke(w*6,col,.08);stroke(w*3,col,.18);
   a.shadowColor=col;a.shadowBlur=blur*glowScale;stroke(w*1.48,col,1);
-  a.shadowBlur=0;stroke(w*.69,good?'#e0fffd':'#fffad6',1);
+  a.shadowBlur=0;stroke(w*.69,paint.core,1);
   tilePixels+=tile.width*tile.height;ringTiles.set(key,tile)
  }
  const tw=tile.width/glowScale,th=tile.height/glowScale;
@@ -888,7 +894,7 @@ function hoop(c,x,y,rad,t,side=0,tilt=0,shape=.43,good=0){
   let ang=(i*34.123+t*.39)%T;
   if(side&&((cos(ang)>0)!==(side===1)))continue;
   let z=(1+sin(i*258+t*2))*rad*.009;if(z<=.4)continue;
-  let k=rad*(1.012+.14*sin(i*2.4+t));oval(c,k*shape*cos(ang),k*sin(ang),z,z,'#fff8c4cc')
+  let k=rad*(1.012+.14*sin(i*2.4+t));oval(c,k*shape*cos(ang),k*sin(ang),z,z,paint.spark)
  }
  c.restore()
 }
@@ -1408,13 +1414,30 @@ function freeScene(c,t,py,angle){
  dolphin(c,x,py,sz,f.distance*1.55+sin(t*.6)*.05,f.face,f.turn+angle*.65);
  if(control==='hand'&&f.team){c.fillStyle='#bcffe9';c.font='bold 17px system-ui';c.textAlign='center';c.fillText('Sürü seninle',W*.5,H*.18)}
 }
+// Renk yalnızca yolun konumuna bağlıdır. Sözcük, mürekkep ve doğru yanıt bu renkleri değiştirmez.
+const twoLanes=[.19,.81],threeLanes=[.19,.5,.81];
+function holdLanes(h,three){
+ if(h.lanes)return h.lanes;
+ const lane=[h.v,h.v<.5?.87:.13];
+ if(three){
+  const other=[.5,.19,.81].find(a=>lane.every(v=>abs(v-a)>.21));
+  if(other!==undefined)lane.push(other)
+ }
+ return h.lanes=lane.sort((a,b)=>a-b)
+}
+function drawLanes(c,x,top,span,rad,t,lanes){
+ for(let i=0;i<lanes.length;i++){
+  const paint=i===0?upperRing:i===lanes.length-1?lowerRing:middleRing;
+  hoop(c,x,top+lanes[i]*span,rad,t,0,.09,.58,paint)
+ }
+}
 function pathChoice(c,t,elapsed,pos,px,py,span,top,size,angle){
  const h=rings[cueIndex],cmd=commands[cueIndex];
  if(h&&cmd){
   let u=clamp((elapsed-cmd.onset)/(cmd.at-cmd.onset)),x=mix(W*.9,px,u),col=mode5===13?'#c2faff':signals[cmd.code],rad=activeCourse.radius*span;
-  let lane=cmd.code===3?[h.v,h.v<.5?.87:.13]:[.19,.81];
-  if(motor===2&&mode5!==13){const other=[.5,.19,.81].find(a=>lane.every(v=>abs(v-a)>.21));if(other)lane.push(other)}
-  for(const v of lane){let y1=top+v*span;hoop(c,x,y1,rad,t,0,.09,.58);oval(c,x,y1,rad*.54,rad,'#02294822',col,2)}
+  const three=motor===2&&mode5===6;
+  const lane=cmd.code===3?holdLanes(h,three):three?threeLanes:twoLanes;
+  drawLanes(c,x,top,span,rad,t,lane);
   c.fillStyle=col;c.textAlign='center';c.font='bold '+clamp(H*.05,20,36)+'px system-ui';if(mode5===13){c.fillStyle=signals[cmd.ink];c.lineJoin='round';c.strokeStyle='#001c36';c.lineWidth=5;const word=cmd.word?'SARI':'YEŞİL',yy=H<490?H*.276:H*.224;c.strokeText(word,W*.52,yy);c.fillText(word,W*.52,yy)}else c.fillText(['↑','↓','↻','='][cmd.code]+'  '+dirs[cmd.code],W*.5,H*.235)
  }
  dolphin(c,px,py,size,t*1.5,-1,angle);oval(c,px,py,6,6,'#23bdff','#fff',1.4);
@@ -1589,7 +1612,7 @@ function playfield(c,t,elapsed=seconds,position=y,angle=pitch){
     c.save();c.globalAlpha=clamp(1-(elapsed-h.at)*2.3);
     const outcome=elapsed<h.at?null:h.result;
     if(!front&&outcome===null){glow(c,x,yy,rad*1.9,'#ffd96b25');oval(c,x,yy,rad*.5,rad,'#ffee8a11')}
-    hoop(c,x,yy,rad,t,front?1:-1,.09,.53,outcome);c.restore()
+    hoop(c,x,yy,rad,t,front?1:-1,.09,.53,outcome?hitRing:goldRing);c.restore()
    }
   };
   drawRings(false);if(!hiddenBoat)dolphin(c,px,py,size,t*1.47,-1,angle+.028*sin(t*3.7));drawRings(true);
@@ -2163,6 +2186,12 @@ function drawTrial(t){
  if(abs(c.canvas.width-w*dpr)>1||abs(c.canvas.height-h*dpr)>1)fit(c,w,h);
  c.clearRect(0,0,w,h);
  for(let i=0;i<16;i++)bubble(c,((i*.1345-t*.09)%1+1)%1*w,h*(.5+.38*sin(i*34)),i%4+1,.67);
+ if(mode5===6||mode5===13){
+  const lanes=mode5===6&&motor===2?threeLanes:twoLanes;
+  drawLanes(c,w*.75,h*.1,h*.8,min(h*(lanes.length===3?.1:.155),w*.21),t,lanes);
+  dolphin(c,w*.26,h*(.1+y*.8),min(w*.41,h*1.06),t,-1,pitch);
+  return
+ }
  let a=h*(.5+.245*sin(t*1.94));
  if(w<145){let sc=min(w*.84,h*.66);dolphin(c,w*.5,h*(.17+y*.66),sc,t,-1,pitch);return}
  c.setLineDash([3,7]);path(c,'M'+(.17*w)+' '+a+'H'+(.77*w),null,'#ffffff66',1.5);c.setLineDash([]);
@@ -2390,7 +2419,7 @@ function thumb(c,i){
   dolphin(c,178,51,95,.3,-1,.1)
  }
  if(i===5){path(c,'M15 111Q215 125 295 54',null,'#81fadb',3);hoop(c,297,49,40,.9);dolphin(c,155,72,167,.7,-1,-.29)}
- if(i===6){for(let k of [-1,1]){path(c,'M128 65Q205 63 292 '+(66+k*31),null,k>0?'#ffc467':'#80ffe2',4);hoop(c,298,66+k*31,26,0)}dolphin(c,112,73,139,0,-1)}
+ if(i===6){for(let k of [-1,1]){path(c,'M128 65Q205 63 292 '+(66+k*31),null,k>0?lowerRing.edge:upperRing.edge,4);hoop(c,298,66+k*31,26,0,0,.09,.58,k>0?lowerRing:upperRing)}dolphin(c,112,73,139,0,-1)}
  if(i===8){for(let k=0;k<3;k++)dolphin(c,245-k*63,[63,36,96][k],k?87:158,k,-1,-.12)}
 }
 function fog(c,elapsed){
