@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03162e">
-<title>Akıntı PRIME 8.0 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
+<title>Akıntı PRIME 8.1 • Bilişsel-Motor Exergaming ve Nöroanimasyon</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--fg:#f6fcff;--water:#86f4e4;--gold:#ffdb76;--line:#b7e6fc35;--muted:#c3ddea;--deep:#032136;--gap:clamp(20px,5.2vw,94px)}
@@ -852,6 +852,28 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 @media(max-height:715px){#short8{margin-top:2px}#short8 #how,#short8 #stage8{min-height:30px;font-size:.84rem}}
 @media(max-height:510px) and (orientation:landscape){#cover8{display:none}#short8{justify-content:flex-start}}
 
+
+#qrPic81{display:block;width:min(100%,310px,40vh);height:auto;aspect-ratio:1;margin:19px auto;border-radius:16px;image-rendering:pixelated;-webkit-touch-callout:default;user-select:auto}
+#saveHint81{margin:0 auto 14px;color:var(--water);text-align:center;font-size:.9rem}
+#qrTools81{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:-4px 0 18px}
+#qrTools81 .soft{min-height:39px;padding:7px 16px;font-size:.94rem}
+#qrTools81 #zoom81{color:var(--water);border-color:#8cecd484}
+#box.bigQr81{width:min(100%,1110px);display:flex;flex-direction:column;align-items:center;text-align:center;background:#04223c;padding:18px;border-radius:24px}
+#box.bigQr81>:is(.eyebrow,#sharing,#url,.actions,.small:not(#shareLevels):not(#saveHint81)){display:none}
+#box.bigQr81 #title{margin:0 35px;font-size:clamp(1.4rem,4vh,2.1rem)}
+#box.bigQr81 #shareLevels{color:var(--water);font-size:clamp(1rem,2.8vh,1.4rem);margin:7px auto 12px;line-height:1.22}
+#box.bigQr81 :is(#qr,#qrPic81){width:min(100%,max(230px,calc(100dvh - 260px)),830px);margin:0;border-radius:10px}
+#box.bigQr81 #qrTools81{margin:15px 0 0}
+#sensor{pointer-events:auto}
+#sensor .group{max-width:100%}
+@media(max-height:550px) and (orientation:landscape){
+ #box.bigQr81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:center}
+ #box.bigQr81 :is(#qr,#qrPic81){grid-column:1;grid-row:1/4;width:min(100%,max(170px,calc(100dvh - 86px)));justify-self:center}
+ #box.bigQr81 #title,#box.bigQr81 #shareLevels,#box.bigQr81 #qrTools81{margin:0;grid-column:2}
+ #box.bigQr81 #title{align-self:end;margin:15px 30px 0}
+ #box.bigQr81 #qrTools81{align-self:start}
+ #box.bigQr81 #saveHint81{grid-column:2}
+}
 </style>
 </head>
 <body data-state="home">
@@ -871,7 +893,7 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 <div class="actions"><button class="primary" id="camStart"><i data-i="cam"></i>Kamerayla oyna</button><button id="start" class="soft"><i data-i="play"></i>Kamerasız oyna</button></div>
 <div id="short8"><button id="how" class="link"><i data-i="help"></i>Nasıl oynanır?</button><button class="link" id="stage8" aria-keyshortcuts="P" title="Sınıf sunumu (P)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20M4 4v12h16V4m-8 12v5m-4 0 4-4 4 4M10 8v4l4-2z"/></svg>Sunum</button></div>
 </section>
-<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· PRIME 8.0</span></div>
+<footer id="foot"><div><b>Umut Yalçın</b><span class="extra"> &nbsp;·&nbsp; Güncel Nörorehabilitasyon Teknikleri</span> <span style="color:#9cc3d6;font-size:.79rem">· PRIME 8.1</span></div>
 <button id="pace" class="soft" aria-haspopup="dialog" title="Performans"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1M12 6v1M17 13h1"/><circle cx="12" cy="14" r="1.6"/></svg><span class="paceName">Performans</span><span id="paceLabel"></span></button><div class="group"><i data-i="time"></i><span id="duration">3 tur <span class="dot"></span> 60 sn oyun</span></div></footer>
 <div id="stage" hidden></div>
 <button id="tap6" class="primary" hidden>Pembe · 0</button><div id="live6" hidden><canvas id="graph6" width="610" height="132"></canvas><div id="key6"></div><div id="local6"></div></div><div id="hud" hidden>
@@ -879,7 +901,7 @@ body[data-light=true] .round,body[data-light=true] .soft,body[data-light=true] .
 <div id="hudTop"><div class="tag"><small id="roundNo"></small><strong id="roundName"></strong></div>
 <div class="group"><div class="stat" id="score"><i data-i="ring"></i><span id="hits"></span></div><div class="stat"><i data-i="time"></i><span id="time"></span></div><button id="pause" class="round" aria-label="Duraklat" title="Duraklat"><i data-i="pause"></i></button></div></div>
 <div id="cue"></div><button id="cameraView" hidden aria-label="Kamera görüntüsünü göster" title="Kamera görüntüsünü göster"><canvas id="mini" width="320" height="240"></canvas></button>
-<div id="sensor" hidden><strong id="signal" role="status"></strong><div class="group"><button id="instant" class="soft">Hareket takibine geç</button><button id="switchInput" class="soft">Kamerasız devam et</button></div></div><div id="count" hidden></div>
+<div id="sensor" hidden><strong id="signal" role="status"></strong><div class="group"><button id="instant" class="soft">Hareket takibine geç</button><button id="retry81" class="soft">Takibi ayarla</button><button id="switchInput" class="soft">Kamerasız devam et</button></div></div><div id="count" hidden></div>
 </div>
 <div id="freeTools" hidden><button class="soft" id="fast">Hızlan</button><button class="soft" id="turn">Dön</button><button class="soft" id="school">Sürü</button></div>
 <div id="ghostBar" hidden><div id="ghostHead"><div><b id="singleMark">Tek</b><span id="singleDev"></span></div><div><b id="doubleMark">Çift</b><span id="doubleDev"></span></div></div>
@@ -2139,8 +2161,8 @@ function cameraOverlay(c,points,p,tune){
    c.beginPath();c.moveTo(0,h*v);c.lineTo(w,h*v);c.stroke()
   }
   c.setLineDash([]);c.fillStyle='#042334b5';c.fillRect(w-13*scale,h*(centerY-travel/2),7*scale,h*travel);
-  if(control==='motion'&&motion.focus!==null){
-   let a=(motion.focus-.18)*w,b=(motion.focus+.18)*w;
+  if(focusX!==null&&(control==='motion'||singleHand81())){
+   let a=(control==='motion'?focusX-.18:1-cropLeft81-cropWidth81)*w,b=(control==='motion'?focusX+.18:1-cropLeft81)*w;
    c.fillStyle='#01182355';if(a>0)c.fillRect(0,0,a,h);if(b<w)c.fillRect(b,0,w-b,h);
    c.strokeStyle='#81ffdf';c.lineWidth=2*scale;
    for(let x of [a,b]){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
@@ -2197,6 +2219,50 @@ async function loadHand(){
 }
 let focusX=null,startsAt=-1,frameToken=0,frameID=null,lastToken=0,lastStamp=0,measuredFrames=0,frameStart=0,feedW=0,feedH=0,actualRate=0;
 const modelFrame=document.createElement('canvas'),modelCtx=modelFrame.getContext('2d',{alpha:false});
+// Elin bulunduğu şerit ekranda aynalı, kamera kaynağında düz koordinatlardadır.
+const singleHand81=()=>control==='hand'&&mode5!==8;
+let cropLeft81=0,cropWidth81=1;
+function sizeModel81(w,h){
+ cropWidth81=singleHand81()&&focusX!==null?clamp(.9*h/w,.42,.68):1;
+ cropLeft81=cropWidth81===1?0:clamp(1-focusX-cropWidth81/2,0,1-cropWidth81);
+ if(control!=='hand')return;
+ const scale=min(1,720/max(w,h));
+ const width=max(1,Math.round(w*scale*cropWidth81)),height=max(1,Math.round(h*scale));
+ if(modelFrame.width!==width)modelFrame.width=width;
+ if(modelFrame.height!==height)modelFrame.height=height
+}
+function selectLane81(x){
+ scanStop8();focusX=x;
+ if(feedW&&feedH)sizeModel81(feedW,feedH);
+ motion=motionState();motion.focus=x;
+ acquired=false;trackFrames=0;lastSeen=-1;rawPalm=smoothPalm=null;
+ $('resetArea').hidden=x===null;
+ if(singleHand81())startsAt=-1;
+ setReady(false,x===null?'Elini göster ve yukarı aşağı hareket ettir.':'Elini aydınlık şeritte göster ve hareket ettir.')
+}
+// Yalnızca video kare bildirimleri ve zaman bilgisi yoksa değişimi küçük bir kopyada kontrol et.
+let probeCtx81=null,probeSignature81=null,lastProbe81=-1,lastPixels81=-1;
+function probeVideo81(t){
+ lastProbe81=t;
+ try{
+  if(!probeCtx81){
+   const c=document.createElement('canvas');c.width=32;c.height=24;
+   probeCtx81=c.getContext('2d',{willReadFrequently:true})
+  }
+  probeCtx81.drawImage(video,0,0,32,24);
+  const data=probeCtx81.getImageData(0,0,32,24).data,old=probeSignature81;
+  probeSignature81=data;
+  if(old){
+   let change=0;
+   for(let k=0;k<data.length;k+=4){
+    if(abs(old[k+1]-data[k+1])+abs(old[k]-data[k])+abs(old[k+2]-data[k+2])>3&&++change>=3)break
+   }
+   if(change<3)return false
+  }
+  lastPixels81=t;return true
+ }catch{return false}
+}
+
 function watchFrames(id){
  if(typeof video.requestVideoFrameCallback!=='function')return;
  frameID=video.requestVideoFrameCallback(now=>{
@@ -2225,8 +2291,8 @@ function sizeFeed(){
  if(!sw||!sh||!usesCamera())return;
  if(sw!==feedW||sh!==feedH){
   feedW=sw;feedH=sh;
-  let ratio=sw/sh,scale=min(1,720/max(sw,sh));
-  modelFrame.width=Math.round(sw*scale);modelFrame.height=Math.round(sh*scale);
+  const ratio=sw/sh;
+  sizeModel81(sw,sh);
   const update=(host,can,limit)=>{
    if(!host||!can)return;
    host.style.setProperty('--ratio',String(ratio));host.classList.toggle('portrait',ratio<1);
@@ -2242,6 +2308,7 @@ function sizeFeed(){
  }
 }
 function stopInput(keepStream=false){
+ lastProbe81=lastPixels81=-1;probeSignature81=null;still81=false;
  scanStop8();lastCoach8=-1;
  if(frameID!==null)video.cancelVideoFrameCallback?.(frameID);
  lastToken=frameToken=measuredFrames=actualRate=feedW=feedH=0;
@@ -2262,7 +2329,7 @@ function stopInput(keepStream=false){
 }
 function settings(){
  const mode=usesCamera()?control+'-'+deviceChanges8:control;
- return control==='hand'||control==='motion'?mode+'-'+travel.toFixed(3)+'-'+centerY.toFixed(3):mode
+ return control==='hand'||control==='motion'?mode+'-'+travel.toFixed(3)+'-'+centerY.toFixed(3)+'-'+(focusX===null?'all':focusX.toFixed(2)):mode
 }
 function relativePointer(e,trial){
  if(control!=='pointer'||phase===1)return;
@@ -2368,13 +2435,12 @@ function setupInput(mode){
  };
  $('sensitivity').value=Math.round((.68-travel)/.0048);
  $('sensitivity').oninput=e=>{range8=null;$('unfit8').hidden=false;travel=.68-.0048*Number(e.target.value);centerY=clamp(centerY,travel/2+.015,1-travel/2-.015)};
- $('resetArea').onclick=()=>{scanStop8();focusX=null;motion=motionState();acquired=false;trackFrames=0;lastSeen=-1;$('resetArea').hidden=true;setReady(false,'Tek elini yukarı aşağı hareket ettir.')};
+ $('resetArea').onclick=()=>selectLane81(null);
  $('preview').onpointerdown=e=>{
-  if(control==='motion'){
-   scanStop8();const rect=e.currentTarget.getBoundingClientRect();
-   focusX=clamp((e.clientX-rect.left)/rect.width,.08,.92);
-   motion=motionState();motion.focus=focusX;acquired=false;lastSeen=-1;trackFrames=0;
-   $('resetArea').hidden=false;setReady(false,'Seçilen şeritte elini yukarı aşağı hareket ettir.');return
+  if(control==='motion'||singleHand81()){
+   if(!stream)return;
+   const rect=e.currentTarget.getBoundingClientRect();
+   selectLane81(clamp((e.clientX-rect.left)/rect.width,.08,.92));return
   }
   if(control!=='camera'||!sample)return;
   const a=e.currentTarget.getBoundingClientRect();
@@ -2395,7 +2461,7 @@ function showMode(){
  }
  for(const b of box.querySelectorAll('.mode'))b.setAttribute('aria-pressed',b.dataset.mode===control?'true':'false');
  $('videoBox').hidden=$('privateNote').hidden=!usesCamera();$('tune').hidden=control!=='hand'&&control!=='motion';
- $('resetArea').hidden=control!=='motion'||focusX===null;
+ $('resetArea').hidden=focusX===null||(control!=='motion'&&!singleHand81());
  $('modelNote').hidden=true;box.classList.toggle('withCam',usesCamera());
  if(usesCamera()){mountFeed(true);$('videoMeta').textContent=''}
  $('privateNote').textContent='Görüntü cihazında işlenir, kaydedilmez.'+(control==='hand'?' El modeli internetten yüklenir.':control==='motion'?' Hareket modu çevrimdışı çalışır.':'');
@@ -2403,7 +2469,7 @@ function showMode(){
   pointer:'İmleci veya parmağını aşağı yukarı kaydır. Klavyede yön tuşlarını da kullanabilirsin.',
   camera:'Parlak, tek renkli bir nesne tut. Ön izlemede nesneye dokun ve kolunu yukarı aşağı hareket ettir.',
   motion:'Cihazı sabitle. Bir elini omzunun yanında yukarı aşağı salla. Gerekirse ön izlemede eline dokunarak takip alanını seç.',
-  hand:'Tek elini göster. Avucunu yukarı aşağı hareket ettirerek yunusu yönlendir. Rahat bir yükseklikte “Elimi ortala”ya basabilirsin.',
+  hand:mode5===8?'Avucunu göster. İki elini yanlara açarak sürüyü çağırabilirsin.':'Avucunu yukarı aşağı hareket ettir. Kalabalıkta yalnızca elinin olduğu alanı izlemek için ön izlemede eline dokun.',
   tilt:'Telefonu dikey tut. Eğim düğmesine tekrar dokunarak yeni bir orta nokta seçebilirsin.'
  }[control]
 }
@@ -2518,7 +2584,7 @@ function sampleMotion(t,p){
 function indicateTracking(){
  if(state==='brief'){
   if(control==='motion')setReady(acquired,acquired?'Hareket algılandı. Sarı nokta elini izliyorsa turu başlat.':motion.confused?'Kamera veya arka plan çok hareketli. Cihazı sabitle.':motion.focus!==null?'Seçilen alanda elini yukarı aşağı hareket ettir.':'Tek elini omzunun yanında yukarı aşağı hareket ettir.');
-  if(control==='hand'&&handReady)setReady(acquired,acquired?'El algılandı. Yunusun hareketini kontrol et.':pendingHint);
+  if(control==='hand'&&handReady)setReady(acquired,acquired?'El algılandı. Yunusun hareketini kontrol et.':focusX===null?pendingHint:'Avucunu aydınlık şeritte göster veya alanı sıfırla.');
   if(control==='camera'&&marker)setReady(acquired,acquired?'Renk takip ediliyor. Tura başlayabilirsin.':'Nesneyi yaklaştır veya farklı bir renk seç.');
   return
  }
@@ -2528,7 +2594,7 @@ function indicateTracking(){
  const hideCount=signalHold||state!=='count';
  if($('count').hidden!==hideCount)$('count').hidden=hideCount;
  if($('instant').hidden!==(control==='motion'))$('instant').hidden=control==='motion';
- if(signalHold)labelIfChanged('signal',control==='motion'?'Süre durdu. Elini yukarı aşağı hareket ettir.':control==='hand'?'Süre durdu. Devam etmek için elini göster.':'Süre durdu. Renkli nesneyi tekrar göster.')
+ if(signalHold)labelIfChanged('signal',control==='motion'?'Süre durdu. Elini yukarı aşağı hareket ettir.':control==='hand'?(focusX===null?'Süre durdu. Devam etmek için elini göster.':'Süre durdu. Elini seçtiğin alana getir.'):'Süre durdu. Renkli nesneyi tekrar göster.')
 }
 function toMotion(msg){
  if(state==='brief'&&phase!==1){
@@ -2547,6 +2613,14 @@ function readCamera(t){
   if(video.readyState<2&&previousFrameAt>0&&t-previousFrameAt>.62){sampleMotion(t,null);indicateTracking()}
   return
  }
+ // Video saati ilerlemeyen tarayıcılarda eski görüntü el takibini canlı tutmasın.
+ if(!isFresh){
+  if(t-lastProbe81<.115)return;
+  if(!probeVideo81(t)){
+   if(t-lastPixels81>.62){sampleMotion(t,null);indicateTracking()}
+   return
+  }
+ }else{probeSignature81=null;lastPixels81=t}
  if(isFresh){
   measuredFrames++;
   if(!frameStart)frameStart=t;
@@ -2559,16 +2633,18 @@ function readCamera(t){
   if(control==='hand'&&handReady){
    // Küçük kopya yalnızca model içindir. Ön izleme doğrudan video öğesidir.
    if(!video.videoWidth||!video.videoHeight)return;
-   modelCtx.drawImage(video,0,0,modelFrame.width,modelFrame.height);
+   if(cropWidth81<1)modelCtx.drawImage(video,cropLeft81*feedW,0,cropWidth81*feedW,feedH,0,0,modelFrame.width,modelFrame.height);
+   else modelCtx.drawImage(video,0,0,modelFrame.width,modelFrame.height);
    const stamp=max(lastStamp+1,Math.round(performance.now()));lastStamp=stamp;
    const startModel=performance.now(), result=handTask.detectForVideo(modelFrame,stamp);
    inferenceCost=mix(inferenceCost,min(65,performance.now()-startModel),.20);
    points=result.landmarks?.[0];
-   if(result.landmarks?.length>1&&smoothPalm!==null)points=result.landmarks.slice().sort((a,b)=>abs(a[9].y-smoothPalm)-abs(b[9].y-smoothPalm))[0];
+   if(points&&cropWidth81<1)points=points.map(pt=>({...pt,x:cropLeft81+pt.x*cropWidth81}));
+   if(cropWidth81===1&&result.landmarks?.length>1&&smoothPalm!==null)points=result.landmarks.slice().sort((a,b)=>abs(a[9].y-smoothPalm)-abs(b[9].y-smoothPalm))[0];
    if(mode5===8&&points)gestures([points,...result.landmarks.filter(q=>q!==points)]);
    p=palmOf(points);
    if(p)startsAt=-1;
-   if(!p&&setup&&startsAt>0&&performance.now()/1000-startsAt>4.5){
+   if(!p&&setup&&focusX===null&&startsAt>0&&performance.now()/1000-startsAt>4.5){
     toMotion('El noktaları bulunamadı. Hareket modu açıldı.');return
    }
   }else if(control==='motion')p=motionSource(t);
@@ -2597,6 +2673,7 @@ function labelMini(){
  $('cameraView').title=s;$('cameraView').setAttribute('aria-label',s);$('cameraView').setAttribute('aria-pressed',String(showVideo))
 }
 $('cameraView').onclick=()=>{showVideo=!showVideo;labelMini()};
+$('retry81').onclick=()=>{if(signalHold&&usesCamera())changeControl(control)};
 $('instant').onclick=()=>changeControl('motion');
 $('switchInput').onclick=()=>{if(usesCamera())changeControl('pointer')};
 function changeControl(mode){
@@ -2616,14 +2693,14 @@ function drawTrial(t){
  if(mode5===6||mode5===13){
   const lanes=mode5===6&&motor===2?threeLanes:twoLanes;
   drawLanes(c,w*.75,h*.1,h*.8,min(h*(lanes.length===3?.1:.155),w*.21),t,lanes);
-  dolphin(c,w*.26,h*(.1+y*.8),min(w*.41,h*1.06),t,-1,pitch);
+  swimmer7(c,w*.26,h*(.1+y*.8),min(w*.41,h*1.06),t,-1,pitch);
   return
  }
  let a=h*(.5+.245*sin(t*1.94));
- if(w<145){let sc=min(w*.84,h*.66);dolphin(c,w*.5,h*(.17+y*.66),sc,t,-1,pitch);return}
+ if(w<145){let sc=min(w*.84,h*.66);swimmer7(c,w*.5,h*(.17+y*.66),sc,t,-1,pitch);return}
  c.setLineDash([3,7]);path(c,'M'+(.17*w)+' '+a+'H'+(.77*w),null,'#ffffff66',1.5);c.setLineDash([]);
  hoop(c,w*.77,a,h*.19,t,0,.09,.55);
- dolphin(c,w*.27,h*(.17+y*.66),min(w*.39,h*1.16),t,-1,pitch)
+ swimmer7(c,w*.27,h*(.17+y*.66),min(w*.39,h*1.16),t,-1,pitch)
 }
 // Yerel QR, sürüm 5-L, bayt kipi, maske 0 (en fazla 106 bayt).
 function qrData(value){
@@ -3054,7 +3131,7 @@ function closeRoom(){closeLinks7(board);clearTimeout(traceTimer);samples6=[];
 }
 function joinUrl7(hash){
  const path=location.origin+location.pathname;
- return path+(path.length+hash.length<=102?'?v=8':'')+hash
+ return path+(path.length+hash.length<=100?'?v=8.1':'')+hash
 }
 function startRoom(lab=false){
  if(location.protocol==='file:'){toast('Sınıf odası için çevrimiçi sürümü aç. Bu dosyada tek cihazla oynayabilirsin.');return}
@@ -4064,8 +4141,8 @@ async function saveGame7(){
   const res=await fetch(u.href,{cache:'no-store',redirect:'error'});
   if(!res.ok)throw Error();
   const data=await res.text();
-  if(!data.includes('<title>Akıntı PRIME 8.0')||!data.includes('function startPriority('))throw Error();
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download='Akinti-Prime-8.0.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  if(!data.includes('<title>Akıntı PRIME 8.1')||!data.includes('function startPriority('))throw Error();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download='Akinti-Prime-8.1.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   offline7='İndirme başlatıldı. Dosyayı şimdi açıp dene.';status.textContent=offline7
  }catch{status.textContent='İndirme başlatılamadı. Bağlantıyı kontrol et ve tekrar dene.'}
  finally{button.disabled=false}
@@ -4102,22 +4179,47 @@ let savedAddress='';
 initFree();bindReplay();
 initLevels();
 function share(){
- panel('share',head('Akıntı','Sınıfla paylaş')+'<p id="sharing"></p><p id="shareLevels" class="small">'+trialText()+'</p><canvas id="qr" width="540" height="540" aria-label="Oyunun katılım QR kodu" hidden></canvas><input id="url" type="url" aria-label="Yayın adresi" placeholder="https://ornek.netlify.app" autocomplete="off" spellcheck="false"><div class="actions">'+primary('Bağlantıyı kopyala','copy','copy')+'</div><p class="small" style="margin-top:15px">Bağlantıyı açanlar seçtiğin oyun ve zorlukta aynı parkurla başlar. Sonuçlar her oyuncunun kendi ekranında kalır.</p>');
+ panel('share',head('Akıntı','Sınıfla paylaş')+'<p id="sharing"></p><p id="shareLevels" class="small">'+trialText()+'</p><canvas id="qr" width="540" height="540" aria-label="Oyunun katılım QR kodu" hidden></canvas><img id="qrPic81" alt="Sınıf katılım QR kodu" hidden><div id="qrTools81" hidden><button class="soft" id="zoom81" aria-pressed="false">QR’ı büyüt</button><button class="soft" id="saveQr81">PNG indir</button></div><p class="small" id="saveHint81" role="status" hidden>İndirme başlamazsa QR görselini sağ tıklayarak veya üzerine basılı tutarak kaydet.</p><input id="url" type="url" aria-label="Yayın adresi" placeholder="https://ornek.netlify.app" autocomplete="off" spellcheck="false"><div class="actions">'+primary('Bağlantıyı kopyala','copy','copy')+'</div><p class="small" style="margin-top:15px">Bağlantıyı açanlar seçtiğin oyun ve zorlukta aynı parkurla başlar. Sonuçlar her oyuncunun kendi ekranında kalır.</p>');
  let input=$('url'),p=$('sharing');
  const live=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
  input.value=live?joinUrl7(''):savedAddress;
  const refresh=()=>{
-  $('qr').hidden=true;$('copy').disabled=true;
+  $('qrPic81').hidden=$('saveHint81').hidden=true;
+  $('qr').hidden=$('qrTools81').hidden=true;$('copy').disabled=true;
   if(!input.value){p.textContent='Yayınladıktan sonra bu ekranı yayın adresinde aç. QR kod otomatik oluşur. Adresi aşağıya da yapıştırabilirsin.';return}
   try{
    const address=new URL(input.value.trim());
    if(!/^https?:$/.test(address.protocol)||address.username||address.password)throw Error();
-   address.hash=classHash();savedAddress=address.href;$('copy').disabled=false;
+   address.hash=classHash();savedAddress=address.href;
    const data=qrData(savedAddress),c=ctx('qr');
    c.fillStyle='white';c.fillRect(0,0,540,540);c.fillStyle='#02152d';
    data.forEach((row,y)=>row.forEach((v,x)=>{if(v)c.fillRect(48+x*12,48+y*12,12,12)}));
-   $('qr').hidden=false;p.textContent='Oyuna katılmak için telefonunun kamerasıyla QR kodu okut.'
+   $('qr').hidden=$('qrTools81').hidden=$('copy').disabled=false;p.textContent='Oyuna katılmak için telefonunun kamerasıyla QR kodu okut.'
   }catch(e){p.textContent=e instanceof RangeError?e.message:'http veya https ile başlayan bir yayın adresi gir.'}
+ };
+
+ const zoom=$('zoom81');
+ const expand=on=>{
+  box.classList.toggle('bigQr81',on);zoom.setAttribute('aria-pressed',String(on));
+  zoom.textContent=on?'QR’ı küçült':'QR’ı büyüt';layer.scrollTop=0;
+  $('dismiss').onclick=on?()=>expand(false):goHome;
+  zoom.focus({preventScroll:true})
+ };
+ zoom.onclick=()=>expand(zoom.getAttribute('aria-pressed')!=='true');
+ const pic81=$('qrPic81');
+ const saveButton=$('saveQr81');
+ saveButton.onclick=()=>{
+  if($('qrTools81').hidden)return;
+  const paper=document.createElement('canvas'),p=paper.getContext('2d');
+  paper.width=paper.height=1620;p.imageSmoothingEnabled=false;
+  p.drawImage($('qr'),0,0,1620,1620);
+  const pic=paper.toDataURL('image/png');paper.width=paper.height=1;
+  pic81.src=pic;pic81.hidden=false;$('qr').hidden=true;$('saveHint81').hidden=false;
+  const a=document.createElement('a');a.download='Akinti-QR-'+(mode5+1)+'.png';
+  const bytes=Uint8Array.from(atob(pic.split(',')[1]),ch=>ch.charCodeAt(0));
+  const href=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+  a.href=href;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
+
  };
  input.oninput=refresh;refresh();if(input.value&&savedAddress)input.value=savedAddress;input.onchange=()=>{if(!$('copy').disabled)input.value=savedAddress};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(savedAddress);toast('Bağlantı kopyalandı.')}catch{input.select();toast('Adresi seçtim. Kopyala komutunu kullanabilirsin.')}}
@@ -4192,6 +4294,7 @@ function measure(ts){
   slow=slow?2:1;slowWindows=0;screenKey='';refreshPace();scaleGame()
  }
 }
+let still81=false;
 function frame(ts){
  pendingFrame=false;if(document.hidden){prev=null;return}
  const trial=isTrial(),live=isActive(),home=state==='home',active=shouldAnimate();
@@ -4204,6 +4307,18 @@ function frame(ts){
  const t=ts/1000,changed=dirty||lastStage!==state;
  lastStage=state;dirty=false;rendering=true;
  measure(ts);
+ if(signalHold&&live&&usesCamera()&&(state==='play'||state==='count')){
+  if(still81&&!changed&&!needsScene){
+   if(stream&&(!frameToken||t-lastRead>.10)&&(control!=='hand'||handReady))readCamera(t);
+   if(signalHold||!['play','count'].includes(state)){
+    rendering=false;
+    if(dirty||shouldAnimate())schedule();else{prev=null;nextPaint=0}
+    return
+   }
+  }
+  still81=signalHold
+ }else still81=false;
+
  if(needsScene||(!reduce&&!light()&&(home||live)&&ts>=nextSea)){
   sea.clearRect(0,0,W,H);drift(sea,reduce?0:t);
   nextSea=ts+(home?84:100)-1;needsScene=false
