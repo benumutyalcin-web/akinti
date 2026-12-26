@@ -1,17 +1,17 @@
 (()=>{
 const A=window.ak10;A.lab10=true;
-const names=['Kör tahmin','Beklenti','Öğrenme ve transfer'],desc=['Aynı rotayı iki kez yüz. Bir turda pembe denizanalarını da say. Sınıf iki kaydı izleyip saydığın turu bulsun.','İki kısa parkuru tamamla, her birinin zorluğunu değerlendir. Etiketlerle ilgili bir ayrıntıyı sonuçta açıklayacağız.','Aynı parkuru üç kez yüz. Son kez yeni bir rotayı dene.'];
+const names=['Kör tahmin','Beklenti','Öğrenme ve transfer'],desc=['Aynı rotada iki kez uç. Bir turda pembe pervaneleri de say. Sınıf iki kaydı izleyip saydığın turu bulsun.','İki kısa parkuru tamamla, her birinin zorluğunu değerlendir. Etiketlerle ilgili bir ayrıntıyı sonuçta açıklayacağız.','Aynı parkuru üç kez uç. Son kez yeni bir rotayı dene.'];
 A.lab=()=>{
- A.sheet('Sınıf deneyleri','<div class="routes">'+names.map((n,i)=>A.row('labX'+i,n,desc[i])).join('')+'</div>'+A.input()+'<p class="small">Denemeler 12 saniye sürer. Sonuçlar bu oyunla sınırlıdır.</p>',A.home,'Akıntı Lab');
+ A.sheet('Sınıf deneyleri','<div class="routes">'+names.map((n,i)=>A.row('labX'+i,n,desc[i])).join('')+'</div>'+A.input()+'<p class="small">Denemeler 12 saniye sürer. Sonuçlar bu oyunla sınırlıdır.</p>',A.home,'Kıpır Lab');
  names.forEach((_,i)=>$('labX'+i).onclick=()=>experiment(i,A.device()))
 };
 const rota=[.29,.65,.41,.74,.32,.54],transfer=[.71,.35,.59,.26,.68,.46];
 function experiment(i,device){
  const trials=[],k=i===2?4:2,flip=Math.random()<.5;
  function promptTrial(){
-  const j=trials.length,dual=i===0&&j===Number(flip),kind=dual?'Halkalara gir ve pembe denizanalarını say.':'Altın halkalara gir.';
+  const j=trials.length,dual=i===0&&j===Number(flip),kind=dual?'Kapılara gir ve pembe pervaneleri say.':'Altın kapılara gir.';
   const title=i===1?(j?'Zor parkur':'Kolay parkur'):i===2&&j===3?'Yeni rota':'Tur '+(j+1)+' / '+k;
-  A.sheet(title,'<p>'+kind+'</p><p class="small">Yunusu yukarı aşağı hareket ettir.'+(i===0?' Oylama sırasında yalnızca hareket izi gösterilecek.':'')+'</p>'+A.btn('beginLabX','Turu başlat',true),A.lab,names[i]);
+  A.sheet(title,'<p>'+kind+'</p><p class="small">Kıpır’ı yukarı aşağı hareket ettir.'+(i===0?' Oylama sırasında yalnızca hareket izi gösterilecek.':'')+'</p>'+A.btn('beginLabX','Turu başlat',true),A.lab,names[i]);
   $('beginLabX').onclick=()=>{
    const course=i===2&&j===3?transfer:rota,items=Array.from({length:8},(_,k)=>k===1||k!==4&&Math.random()<.48);
    const spec={seconds:12,track:true,back:A.lab,draw(g){
@@ -37,7 +37,7 @@ function experiment(i,device){
  }
  function report(){
   const note=i===1?'İki parkur aynıydı. Yalnızca etiketleri değişti. Sıra, alıştırma ve beklenti sonucu birlikte etkileyebilir.':'Son rota ilk rotanın dikey yansımasıydı. Son iki turda isabet nasıl değişti? Tek denemeyle kalıcı öğrenme gösterilemez.';
-  A.sheet(i===1?'Aynı parkur, iki etiket':'Tekrar ve yeni rota','<p>'+note+'</p><div class="routes">'+trials.map((r,j)=>'<div class="tenNote">'+(i===1?(j?'Zor':'Kolay'):(j===3?'Yeni rota':'Tekrar '+(j+1)))+' · '+r.h+'/6 halka'+(r.effort?' · Zorluk '+r.effort+'/5':'')+'</div>').join('')+'</div>'+A.btn('labBack','Deneyler',true),A.lab,names[i]);
+  A.sheet(i===1?'Aynı parkur, iki etiket':'Tekrar ve yeni rota','<p>'+note+'</p><div class="routes">'+trials.map((r,j)=>'<div class="tenNote">'+(i===1?(j?'Zor':'Kolay'):(j===3?'Yeni rota':'Tekrar '+(j+1)))+' · '+r.h+'/6 kapı'+(r.effort?' · Zorluk '+r.effort+'/5':'')+'</div>').join('')+'</div>'+A.btn('labBack','Deneyler',true),A.lab,names[i]);
   $('labBack').onclick=A.lab
  }
  promptTrial()
@@ -71,7 +71,7 @@ function blind(rows){
  }catch{fail()}
  $('showX').onclick=()=>{
   closed=true;peer?.destroy();$('showX').disabled=$('voteA').disabled=$('voteB').disabled=true;
-  $('secretX').innerHTML='<h3>Çift görev · '+(winner?'B':'A')+'</h3><p>'+votes[winner]+' doğru tahmin · '+(votes[0]+votes[1])+' oy</p><p>A turunda '+samples[0].h+', B turunda '+samples[1].h+' halka. '+answer.actual+' pembe denizanası vardı, oyuncu '+answer.guess+' saydı.</p><p class="small">Hangi hareket size ipucu verdi? Bir turun daha önce oynanması sonucu etkilemiş olabilir.</p>'+A.btn('labBack','Deneyler');$('labBack').onclick=A.lab
+  $('secretX').innerHTML='<h3>Çift görev · '+(winner?'B':'A')+'</h3><p>'+votes[winner]+' doğru tahmin · '+(votes[0]+votes[1])+' oy</p><p>A turunda '+samples[0].h+', B turunda '+samples[1].h+' kapı. '+answer.actual+' pembe pervane vardı, oyuncu '+answer.guess+' saydı.</p><p class="small">Hangi hareket size ipucu verdi? Bir turun daha önce oynanması sonucu etkilemiş olabilir.</p>'+A.btn('labBack','Deneyler');$('labBack').onclick=A.lab
  }
 }
 A.vote=key=>{
@@ -84,7 +84,7 @@ A.vote=key=>{
  function vote(i){
   disable(true);$('vStatus').textContent='Bağlanıyor…';timer=setTimeout(fail,10000);
   try{client?.destroy();client=peer5(randKey(15));client.on('error',fail);client.on('open',()=>{
-   const link=client.connect('akinti5-vote'+key,{reliable:true});link.on('open',()=>link.send({k,i}));link.on('data',v=>{if(v==='ok'&&alive){clearTimeout(timer);$('vStatus').textContent='Oy alındı. Her cihazın ilk oyu sayılır.';client.destroy()}})
+   const link=client.connect('kipir1-vote'+key,{reliable:true});link.on('open',()=>link.send({k,i}));link.on('data',v=>{if(v==='ok'&&alive){clearTimeout(timer);$('vStatus').textContent='Oy alındı. Her cihazın ilk oyu sayılır.';client.destroy()}})
   })}catch{fail()}
  }
  $('aX').onclick=()=>vote(0);$('bX').onclick=()=>vote(1)

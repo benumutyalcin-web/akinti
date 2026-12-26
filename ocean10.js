@@ -1,36 +1,18 @@
 (()=>{
 const A=window.ak10;A.ocean10=true;
-const names=['Mercan Bahçesi','Karanlık Sular','Göç Yolu','Derinlik','Kavuşma'];
+const names=['Rüzgâr bahçesi','Gece uçuşu','Dağ geçidi','Uçurtma vadisi','Kavuşma'];
 const tales=[
- 'Ada, mercanların arasında sürüsünü gözden kaybetti. Altın halkaları bulup onu açık suya çıkar.',
- 'Uzakta üç ışık yandı. Işıkların yerlerini sırayla hatırla ve Ada’yı aynı sırayla yönlendir.',
- 'Akıntı yön değiştiriyor. Ada’yı sürüklenirken halkalara yaklaştır.',
- 'Kayalıkların arasından bir gölge geliyor. Yalnızca köpek balığı göründüğünde Uyar’a veya boşluk tuşuna bas.',
- 'Sürünün sesleri artık çok yakın. Akıntıda halkalara ulaşırken pembe denizanalarını da say.'
+ 'Kıpır arkadaşlarını kaybetti. Altın kapılardan geçip bulutların üstüne çık.',
+ 'Karanlıkta üç ışık yanıyor. Sırayı hatırla ve aynı yolu izle.',
+ 'Dağ geçidinde rüzgâr yön değiştiriyor. Kıpır’ı kapıların ortasında tut.',
+ 'Vadide yıldızlar ve uçurtmalar var. Yalnızca kırmızı uçurtma gördüğünde Uyar’a veya boşluk tuşuna bas.',
+ 'Kuşlar göründü! Kapılardan geçerken pembe pervaneleri de say.'
 ];
 const mood=['saturate(1.22)','brightness(.38) hue-rotate(28deg)','hue-rotate(-21deg)','brightness(.56) saturate(.84)','sepia(.31) saturate(1.3)'];
 function whale(g,u){
- const {c,w,h,t}=g;
- const z=min(w*.77,h*1.32)/620;
- c.save();c.translate(w*(1.52-u*2.04),h*(.99-.54*sin(PI*u)));c.scale(z,z);c.rotate(-.05+.16*cos(u*PI));
- const tilt=.27*sin(2.2*t);
- const fill=grad(c,0,-105,0,85,'#a9e9f2','#508da9','#19405e','#0a2e51');
- c.save();c.translate(234,12);c.rotate(tilt);path(c,'M-52 -21 Q18 3 53 -12 Q103 -68 176 -61 Q145 -18 87 -5 Q144 25 148 72 Q72 53 44 14 Q4 14 -50 33Z',fill,'#6ac3d7',1.6);c.restore();
- path(c,'M-298 -4 C-285 -78 -105 -118 36 -62 Q85 -52 124 -85 L119 -49 Q218 -7 271 8 Q221 38 147 44 C33 57 -52 132 -227 78 Q-307 48 -298 -4Z',fill,'#94deea',2);
- path(c,'M-295 10 Q-205 33 -77 22 Q-20 55 149 43 Q-105 150 -227 77 Q-295 52 -295 10Z',grad(c,0,20,0,92,'#d6edf3','#6fa5bc','#326681'));
- for(let i=0;i<8;i++){const a=-287+i*21;path(c,'M'+a+' '+(17+i*1.8)+' Q'+(a+17)+' 62 '+(a+118)+' '+(86-i*1.2),null,'#184e6873',1.3)}
- c.save();c.translate(-40,27);c.rotate(tilt*.74);path(c,'M-19 -3 Q49 -15 167 121 Q65 115 -19 12Z',grad(c,4,0,65,115,'#285676','#81bacf','#defff4'),'#599bb5',2);c.restore();
- path(c,'M-282 -20 Q-197 -102 0 -68 Q-171 -79 -282 -20','#cbfaff8c');
- for(let i=0;i<72;i++){const x=-250+i*5.3;A.dot(c,x,-7-abs(sin(i*21))*min(42,(x+250)*.55),.7+i%3*.36,'#c0fcff42')}
- oval(c,-117,13,7,6,'#02162a','#89d2e4',1.5);A.dot(c,-119,11,2);
- c.restore()
+ const {c,w,h,t}=g;ballonK(c,w*(1.25-u*1.5),h*(.82-.37*sin(PI*u)),min(w*.6,h*.72),t)
 }
-function fish(g,x,y,n,side=1){
- const {c,t}=g;c.save();c.translate(x,y);c.scale(side*n,n);c.rotate(.26*sin(t*2.6+x*.02));
- c.scale(1,.9);const sway=cos(t*11+n);
- path(c,'M-14 0Q-3 -9 12 -1Q5 8 -14 0',grad(c,0,-5,0,6,'#78feff','#33b9cb','#ffd68d'));
- c.scale(1,.88+sway*.22);path(c,'M-10 0L-19 -6Q-17 0 -19 6Z','#ffbe64');A.dot(c,7,-1,1,'#0b1836');c.restore()
-}
+function fish(g,x,y,n,side=1){paperK(g.c,x,y,37*n,-side)}
 function dust(g){
  if(reduce)return;
  for(let i=0;i<(g.lite?12:35);i++){
@@ -43,19 +25,20 @@ function reef(g,lit){
   c.save();c.translate(w*(i+.5)/9,h*.996);const z=g.u*(.068+.076*abs(sin(i*13)));c.scale(z,z);c.rotate(reduce?0:.06*sin(.89*t+2*i));
   if(lit[i])glow(c,0,-.84,.98,i%2?'#42ffc567':'#ff77b47d');
   c.lineCap='round';const col=lit[i]?(i%2?'#66ffdd':'#ffa4c8'):'#0a3a56';
-  path(c,'M0 0Q-.15 -.74 .12 -1.15M0 -.24Q.41 -.4 .33 -.83M-.03 -.49Q-.39 -.56 -.3 -.96M-.07 -.8Q-.31 -.94 -.18 -1.26M.22 -.52Q.64 -.58 .57 -.93',null,col,.077);
+  path(c,'M0 0 L0 -1',null,col,.052);
+  pinwheel(c,0,-1,.83,lit[i]?t:0,false,lit[i]?col:'#514f82');
   c.restore()
  }
  c.restore()
 }
 A.ocean=()=>{
- A.sheet('Okyanus','<canvas id="whaleX" class="tart" width="744" height="248"></canvas><p>Yavaşça yüz, balıklar sana yaklaşsın. Hızlanınca ışık izi bırak. Bir daire çizerek girdap oluştur.</p><p class="tenNote">Resifin üzerinden geçerek mercanları aydınlat. Balinayı çağırmak için iki elini aç veya ekrandaki düğmeyi kullan.</p>'+A.input(false,true)+'<div class="toolsX">'+A.btn('oceanStart','Serbest yüz',true)+'</div>',A.home,'Süresiz keşif');
+ A.sheet('Rüzgâr bahçesi','<canvas id="whaleX" class="tart" width="744" height="248"></canvas><p>Yavaşça uç, kâğıt uçaklar sana yaklaşsın. Hızlanınca ışık izi bırak. Bir daire çizerek hortum oluştur.</p><p class="tenNote">Pervanelerin üzerinden geçerek onları aydınlat. Balonu çağırmak için iki elini aç veya ekrandaki düğmeyi kullan.</p>'+A.input(false,true)+'<div class="toolsX">'+A.btn('oceanStart','Uçuşa başla',true)+'</div>',A.home,'Süresiz keşif');
  const c=ctx('whaleX');glow(c,334,70,425,'#077691');whale({w:744,h:248,t:1,c},.53);
  for(let i=0;i<7;i++)fish({c,t:.5},494+i*22,91+sin(i)*30,1);
  $('oceanStart').onclick=()=>{
   const trail=[],lit=Array(9).fill(false),cycle=[],device=A.device(),shoal=Array.from({length:18},(_,i)=>({x:sin(i*7)*.48+.5,y:cos(i*12)*.4+.5}));
   let x=.5,y=.5,speed=0,side=-1,call=-100,vortex=-100,center,prev=-.1,lastFX=-2,opened=false;
-  A.start({scene:2,action:'Balinayı çağır',back:A.ocean,draw(g){
+  A.start({scene:2,action:'Balonu çağır',back:A.ocean,draw(g){
    const {w,h,t,c,dt}=g,p=g.p[0],dx=p.x-x,dy=p.y-y;
    speed=mix(speed,Math.hypot(dx,dy)/max(.001,dt),1-exp(-dt*6));if(abs(dx)>.0009)side=dx>0?-1:1;x=p.x;y=p.y;
    if((g.action||g.spread&&!opened)&&t-call>9){call=t;tone(105,.9)}
@@ -89,13 +72,13 @@ A.ocean=()=>{
     f.x=mix(f.x,tx,1-exp(-dt*1.9));f.y=mix(f.y,ty,1-exp(-dt*1.6));fish(g,f.x*w,f.y*h,clamp(g.u/610,.64,1.58)*(.78+i%5*.12),tx>f.x?1:-1)
    }
    A.swim(g,x,y,1.05,side,clamp(dy*30,-.28,.28)*-side);
-   g.stat('Okyanus');g.hint(t-call<9?'Balina geçiyor':t-vortex<3?'Girdap':lit.every(Boolean)?'Resif aydınlandı':t<7?'Bir daire çiz':t<15?'Mercanların üzerinden geç':'')
+   g.stat('Rüzgâr bahçesi');g.hint(t-call<9?'Balon geçiyor':t-vortex<3?'Hortum':lit.every(Boolean)?'Bütün pervaneler yandı':t<7?'Bir daire çiz':t<15?'Pervanelerin üzerinden geç':'')
   }},device)
  }
 };
 A.story=(select=null)=>{
  const cleared=read10('tales',[]),i=select===null?min(4,[0,1,2,3,4,5].find(n=>!cleared.includes(n))):select;
- A.sheet('Ada’nın yolculuğu','<p>Yavru yunus Ada, sürüsünü arıyor.</p><div class="routes">'+names.map((n,j)=>A.row('chX'+j,(cleared.includes(j)?'✓ ':'')+(j+1)+'. '+n,j===i?tales[i]:['Hedefe ulaş','Sırayı hatırla','Akıntıya karşı yüz','Gölgeleri ayırt et','İki görevi birleştir'][j])).join('')+'</div>'+A.input()+'<div class="toolsX">'+A.btn('chapterX','Bölümü başlat',true)+'</div><p class="small">Her bölüm 18 saniye sürer. İstediğin bölümden başlayabilirsin.</p>',A.home,'Hikâye');
+ A.sheet('Kıpır’ın yolculuğu','<p>Kıpır, bulutların arasında arkadaşlarını arıyor.</p><div class="routes">'+names.map((n,j)=>A.row('chX'+j,(cleared.includes(j)?'✓ ':'')+(j+1)+'. '+n,j===i?tales[i]:['Hedefe ulaş','Sırayı hatırla','Rüzgâra karşı uç','Gölgeleri ayırt et','İki görevi birleştir'][j])).join('')+'</div>'+A.input()+'<div class="toolsX">'+A.btn('chapterX','Bölümü başlat',true)+'</div><p class="small">Her bölüm 18 saniye sürer. İstediğin bölümden başlayabilirsin.</p>',A.home,'Hikâye');
  names.forEach((_,j)=>{$('chX'+j).setAttribute('aria-pressed',String(i===j));$('chX'+j).onclick=()=>{const v=$('deviceX').value;A.story(j);$('deviceX').value=v}});
  $('chapterX').onclick=()=>chapter(i,A.device())
 };
@@ -127,7 +110,7 @@ function chapter(i,device){
     if(g.action&&!chosen&&g.n===j){chosen=true;g.hit(kinds[j])}
    }else if(g.action&&u<=.25)early++;
    if(u>2.74&&g.n===j)g.hit(!kinds[j]);
-   A.swim(g,.22,py,.9);g.hint(chosen?'Yanıt alındı':'Köpek balığı görünce uyar');return
+   A.swim(g,.22,py,.9);g.hint(chosen?'Yanıt alındı':'Kırmızı uçurtma görünce uyar');return
   }
   if(i===4){
    const j=Math.floor(t/1.8);if(j<10&&t%1.8<1.38)creature(c,w*.53,h*.24,g.u*.126,t,items[j]?1:2);
@@ -140,12 +123,12 @@ function chapter(i,device){
    A.ring(g,.235+diff*.291,v,min(h*.115,w*.155),j<g.n?middleRing:goldRing)
   });
   A.swim(g,.235,py,.96,-1,0,'#fff');
-  g.hint(i===4?'Halkalara gir ve pembeleri say':i===2?'Akıntıyı dengele':'Noktayı halkadan geçir')
+  g.hint(i===4?'Kapılara gir ve pembeleri say':i===2?'Rüzgârı dengele':'Noktayı kapıdan geçir')
  },end(g){
   const r=g.record('Hikâye · '+names[i]);
   function report(){
    const done=read10('tales',[]);if(!done.includes(i))write10('tales',[...done,i]);
-   const line=['Ada ilk geçidi buldu.','Karanlıkta bir çağrı duyuldu.','Sürü kıyıya yaklaşıyor.','Ada açık denize çıktı.','Ada sürüsüne kavuştu.'][i];
+   const line=['Kıpır ilk geçidi buldu.','Karanlıkta bir çağrı duyuldu.','Arkadaşları vadiye yaklaşıyor.','Kıpır dağları aştı.','Kıpır arkadaşlarına kavuştu.'][i];
    A.result(r,'<p>'+line+'</p><p>'+r.h+' / '+r.n+' doğru'+(i===4?' · '+items.filter(Boolean).length+' pembe · Sayım hatası '+r.err:i===3?' · '+early+' erken yanıt':'')+'</p><div class="toolsX">'+A.btn('nextCh',i===4?'Bölümler':'Sonraki bölüm',true)+A.btn('retryCh','Yeniden oyna')+'</div>',back,names[i]);
    $('nextCh').onclick=()=>A.story(i===4?0:i+1);$('retryCh').onclick=()=>chapter(i,device)
   }

@@ -1,6 +1,6 @@
 (()=>{
 const A=window.ak10;A.studio10=true;
-const lengths=[15,30,45,60],tasks=['Halkalara ulaş','Pembe denizanalarını say','Mavi çizgilileri say'],alphabet='0123456789abcdefghijklmnopqrstu';
+const lengths=[15,30,45,60],tasks=['Kapılara ulaş','Pembe pervaneleri say','Mavi çizgilileri say'],alphabet='0123456789abcdefghijklmnopqrstu';
 const preset='1004e93j6qflp8o',valid=s=>/^[0-3][0-2][0-2](?:[0-9a-u]{2}){1,12}$/.test(s);
 const parse=s=>{let a=[];for(let i=3;i<s.length;i+=2)a.push({x:alphabet.indexOf(s[i]),y:alphabet.indexOf(s[i+1])});return a};
 const encode=(t,k,d,points)=>''+t+k+d+points.map(p=>alphabet[p.x]+alphabet[p.y]).join('');
@@ -8,7 +8,7 @@ A.route=s=>valid(s)?A.studio(s,true):A.sheet('Parkur açılamadı','<p>Bağlant�
 A.studio=(data,shared=false)=>{
  let s=data||read10('studio',preset);if(!valid(s))s=preset;
  const pts=parse(s);
- A.sheet(shared?'Paylaşılan parkur':'Stüdyo','<p>'+ (shared?'Numaralı hedefleri sırayla takip et.':'Halka eklemek için denize dokun. Taşımak için sürükle. En fazla 12 halka ekleyebilirsin.')+'</p><canvas id="editX" width="860" height="419" class="tart" aria-label="Parkur düzenleyici"></canvas><div id="toolsStudio" class="toolsX">'+A.btn('undoX','Sonuncuyu sil')+A.btn('allX','Temizle')+A.btn('saveX','Kaydet')+'</div><div class="dept">'+A.select('lengthX','Süre',lengths.map(s=>s+' sn'),+s[0])+A.select('noiseX','Çeldirici',['Yok','Az','Çok'],+s[2])+'</div>'+A.select('taskX','Görev',tasks,+s[1])+A.input()+'<p id="statusX" class="small"></p><div class="toolsX">'+A.btn('startStudio','Oyna',true)+A.btn('shareX','QR ile paylaş')+'</div>',A.home,'Akıntı',true);
+ A.sheet(shared?'Paylaşılan parkur':'Stüdyo','<p>'+ (shared?'Numaralı hedefleri sırayla takip et.':'Kapı eklemek için gökyüzüne dokun. Taşımak için sürükle. En fazla 12 kapı ekleyebilirsin.')+'</p><canvas id="editX" width="860" height="419" class="tart" aria-label="Parkur düzenleyici"></canvas><div id="toolsStudio" class="toolsX">'+A.btn('undoX','Sonuncuyu sil')+A.btn('allX','Temizle')+A.btn('saveX','Kaydet')+'</div><div class="dept">'+A.select('lengthX','Süre',lengths.map(s=>s+' sn'),+s[0])+A.select('noiseX','Çeldirici',['Yok','Az','Çok'],+s[2])+'</div>'+A.select('taskX','Görev',tasks,+s[1])+A.input()+'<p id="statusX" class="small"></p><div class="toolsX">'+A.btn('startStudio','Oyna',true)+A.btn('shareX','QR ile paylaş')+'</div>',A.home,'Rüzgâr',true);
  const cv=$('editX'),c=ctx('editX');
  if(shared){$('toolsStudio').hidden=true;for(const k of ['lengthX','noiseX','taskX'])$(k).disabled=true}
  const pos=p=>[43+p.x*25.8,36+p.y*11.55],redraw=()=>{
@@ -17,7 +17,7 @@ A.studio=(data,shared=false)=>{
   c.beginPath();pts.forEach(p=>c.lineTo(...pos(p)));c.lineWidth=3;c.strokeStyle='#cbf6ff89';c.setLineDash([7,7]);c.stroke();c.setLineDash([]);
   pts.forEach((p,i)=>{const [x,y]=pos(p);A.dot(c,x,y,27,'#ffd675');A.dot(c,x,y,22,'#061d39');c.font='bold 25px system-ui';c.fillStyle='white';c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,x,y)});
   s=encode($('lengthX').value,$('taskX').value,$('noiseX').value,pts);
-  $('statusX').textContent=pts.length?pts.length+' halka · Hedef başına '+(lengths[+s[0]]/pts.length).toFixed(1).replace('.',',')+' sn':'Oynamak için en az bir halka ekle.';
+  $('statusX').textContent=pts.length?pts.length+' kapı · Hedef başına '+(lengths[+s[0]]/pts.length).toFixed(1).replace('.',',')+' sn':'Oynamak için en az bir kapı ekle.';
   for(const k of ['shareX','startStudio','saveX','undoX'])$(k).disabled=!pts.length
  };
  let selected=-1;
@@ -57,7 +57,7 @@ A.race=(s,device,back,old)=>{
  },end(g){
   if(g.n<n)g.hit(false);
   const r=g.record('Stüdyo');
-  const show=()=>{A.result(r,'<p>'+r.h+' / '+n+' halka'+(k?' · Sayım hatası '+r.err+' · Gerçek '+goal:'')+'</p>'+(old?'<p>Önceki turda '+old.h+' halka.</p>':'')+'<div class="toolsX">'+A.btn('goAgain','Yeniden yüz',true)+A.btn('parkBack','Parkura dön')+'</div>',back);$('goAgain').onclick=start;$('parkBack').onclick=back};
+  const show=()=>{A.result(r,'<p>'+r.h+' / '+n+' kapı'+(k?' · Sayım hatası '+r.err+' · Gerçek '+goal:'')+'</p>'+(old?'<p>Önceki turda '+old.h+' kapı.</p>':'')+'<div class="toolsX">'+A.btn('goAgain','Yeniden uç',true)+A.btn('parkBack','Parkura dön')+'</div>',back);$('goAgain').onclick=start;$('parkBack').onclick=back};
   if(!k)return show();
   A.sheet(k===1?'Kaç pembe gördün?':'Kaç çizgili gördün?',A.select('answerX','Sayın',Array.from({length:count+1},(_,i)=>i))+A.btn('finishX','Sonucu gör',true),back,'Stüdyo');$('finishX').onclick=()=>{r.err=abs(+$('answerX').value-goal);show()}
  }},device);start()

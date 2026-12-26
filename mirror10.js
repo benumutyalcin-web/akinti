@@ -1,7 +1,7 @@
 (()=>{
  const A=window.ak10;A.mirror10=true;
  const modes=['Eş zamanlı','Gecikmeli','Ters yön','Hareket belleği','İki taraflı'];
- const desc=['Yandaki yunusun yüksekliğini takip et.','Diğer yunusu 1,5 saniye geriden takip et.','Yunus yükselince alçal, alçalınca yüksel.','Üç konumu izle. Sonra aynı sırayla üst, orta veya alt seviyeye git.','Sol ve sağ yunusları kendi halkalarında tut. İki elini veya WASD ve okları kullan.'];
+ const desc=['Yandaki kuşun yüksekliğini takip et.','Diğer kuşu 1,5 saniye geriden takip et.','Kıpır yükselince alçal, alçalınca yüksel.','Üç konumu izle. Sonra aynı sırayla üst, orta veya alt seviyeye git.','Sol ve sağ kuşları kendi kapılarında tut. İki elini veya WASD ve okları kullan.'];
  A.mirror=(i=0)=>{
   const back=()=>A.mirror(i);
   A.sheet('Ayna','<canvas class="tart" width="720" height="185" id="twins"></canvas>'+A.select('mirrorMode','Taklit biçimi',modes,i)+'<p id="modeDesc"></p><div id="inpX"></div><div class="toolsX">'+A.btn('goX','Başla',true)+'</div>');
@@ -34,7 +34,7 @@
        if(Math.floor(t)>=(i===1?2:1)){dev+=abs(g.p[0].y-goal);n++}
       }
       const k=Math.floor(t);if(k>prior){if(prior>=(i===1?2:1)&&n)g.hit(dev/n<.12);prior=k;n=dev=0}
-      g.hint(i===1?'1,5 sn sonra aynı hareketi yap':dual?'İki halkayı da takip et':desc[i])
+      g.hint(i===1?'1,5 sn sonra aynı hareketi yap':dual?'İki kapıyı da takip et':desc[i])
      }
      g.stat(g.score+' / '+g.n+' uyum')
     },end(g){A.result(g.record('Ayna · '+modes[i]),'<p>'+g.n+' karşılaştırmada '+g.score+' eşleşme.</p><p class="small">'+(i===3?'Her konumun sonunda yükseklik karşılaştırıldı.':'Her saniyedeki ortalama yükseklik farkı ekranın %12’sinden azsa eşleşme sayıldı.')+'</p><div class="toolsX">'+A.btn('againX','Tekrarla',true)+A.btn('endX','Mod seç')+'</div>',back);$('againX').onclick=start;$('endX').onclick=back}},device)

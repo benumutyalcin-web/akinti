@@ -1,4 +1,4 @@
-const VERSION='akinti10-e3aebffb26',ASSETS=["ak192.png", "ak512.png", "app.webmanifest", "dive10.js", "index.html", "lab10.js", "log10.js", "mirror10.js", "motion10.js", "ocean10.js", "reef10.webp", "studio10.js"];
+const VERSION='akinti10-kipir-d202364589f7',ASSETS=["ak192.png", "ak512.png", "app.webmanifest", "bg0.js", "bg1.js", "bg2.js", "bg3.js", "bg4.js", "bg5.js", "coach11.js", "dive10.js", "gok.webp", "hub11.js", "index.html", "lab10.js", "log10.js", "mirror10.js", "motion10.js", "ocean10.js", "peer11.js", "sinif.js", "studio10.js", "world11.js"];
 const base=self.registration.scope,home=base+'index.html',known=new Set(ASSETS.map(x=>base+x));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(VERSION);
